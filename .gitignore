@@ -1,0 +1,5 @@
+.vscode/
+build/classes/
+build/javac_out.txt
+build/sources.txt
+build/manifest.mf
