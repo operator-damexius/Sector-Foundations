@@ -1,0 +1,73 @@
+{
+  "variantId": "foundations_bastion_standard",
+  "hullId": "foundations_bastion",
+  "displayName": "Standard",
+  "goalVariant": true,
+  "fluxCapacitors": 30,
+  "fluxVents": 40,
+  "quality": 2,
+  "permaMods": [],
+  "sMods": [],
+  "builtInModsWithSMods": [],
+  "tags": [],
+  "mods": [],
+  "hullMods": [],
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {}
+    }
+  ],
+  "modules": [
+    {
+      "WS0001": "module_hightech_attack_minelayer_Standard"
+    },
+    {
+      "WS0003": "module_hightech_shield_Standard"
+    },
+    {
+      "WS0004": "module_hightech_shield_Standard"
+    },
+    {
+      "WS0002": "module_hightech_strut_Standard"
+    },
+    {
+      "WS0005": "module_hightech_attack_minelayer_Standard"
+    },
+    {
+      "WS0006": "module_hightech_attack_minelayer_Standard"
+    },
+    {
+      "WS0008": "module_hightech_shield_Standard"
+    },
+    {
+      "WS0007": "module_hightech_shield_Standard"
+    },
+    {
+      "WS0009": "module_hightech_attack_minelayer_Standard"
+    },
+    {
+      "WS0010": "module_hightech_strut_Standard"
+    },
+    {
+      "WS0023": "module_hightech_strut_Standard"
+    },
+    {
+      "WS0022": "module_hightech_strut_Standard"
+    },
+    {
+      "WS0024": "module_hightech_armour_Standard"
+    },
+    {
+      "WS0026": "module_hightech_armour_Standard"
+    },
+    {
+      "WS0025": "module_hightech_armour_Standard"
+    },
+    {
+      "WS0027": "module_hightech_armour_Standard"
+    }
+  ],
+  "wings": []
+}

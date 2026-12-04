@@ -1,0 +1,2 @@
+name,id,tags,planetary,decivRemove,script,desc,icon,order
+Alien Life,foundations_alien_life,,TRUE,TRUE,data.scripts.campaign.conditions.AlienLife,"Engineered alien organisms from the Foundations era have taken root across this world, quietly enriching the biosphere and calming its inhabitants. Stability +1, income +5%.",graphics/icons/markets/alien_life.png,500

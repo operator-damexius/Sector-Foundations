@@ -1,0 +1,2 @@
+name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
+Foundations Quantum Power,foundations_quantum_power,1,,,"offensive, merc, standard","Weapons",25000,TRUE,FALSE,FALSE,8,16,24,36,data.scripts.hullmods.FoundationsQuantumPower,"Quantum-powered weapon systems fire %s faster than standard.","Quantum-powered firepower.",Increases the rate of fire of all weapons by %s.,graphics/hullmods/foundations_quantum_power.png

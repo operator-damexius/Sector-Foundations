@@ -1,0 +1,45 @@
+{
+  "variantId": "foundations_storm_Attack",
+  "hullId": "foundations_storm",
+  "displayName": "Storm",
+  "goalVariant": true,
+  "fluxCapacitors": 10,
+  "fluxVents": 10,
+  "quality": 1,
+  "permaMods": [],
+  "sMods": [],
+  "builtInModsWithSMods": [],
+  "tags": [],
+  "mods": [],
+  "hullMods": [
+    "missile_reload",
+    "fluxcoil",
+    "fluxbreakers",
+    "autorepair",
+    "advancedcore",
+    "foundations_quantum_power"
+  ],
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "riftbeam",
+        "WS 002": "cryoblaster",
+        "WS 003": "amsrm"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {}
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {}
+    }
+  ],
+  "modules": [],
+  "wings": []
+}

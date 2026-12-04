@@ -1,0 +1,85 @@
+fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
+foundations_header_general,General Settings,Header,General Settings,,,,,General
+foundations_pollution,Enable Industrial Pollution,Boolean,true,,"Heavy Foundations industries (Recycler, Reactor) pollute habitable worlds.",,,General
+foundations_enable_alien_life,Enable Alien Life,Boolean,true,,Agrodome can seed Alien Life condition.,,,General
+foundations_network_enabled,Enable Network Bonus,Boolean,true,,2+ Foundations industries grant +access & income.,,,General
+foundations_header_balance_agrodome,Agrodome Balance,Header,Agrodome Balance,,,,,Balance
+foundations_agro_bonus,Agrodome Food Bonus,Int,1,,Extra food per Agrodome.,0,10,Balance
+foundations_header_balance_purifier,Purifier Balance,Header,Purifier Balance,,,,,Balance
+foundations_purifier_metals,Purifier Metals Bonus,Int,1,,Extra metals per Purifier.,-5,10,Balance
+foundations_purifier_rare,Purifier Rare Metals Mod,Int,-1,,Rare metal modifier per Purifier.,-5,10,Balance
+foundations_header_balance_subspace,Subspace Node Balance,Header,Subspace Node Balance,,,,,Balance
+foundations_subspace_income,Subspace Income,Double,20000,,Flat credits per Subspace Node.,0.0,100000.0,Balance
+foundations_subspace_max,Subspace Income Cap,Double,35000,,Max scaled income per Node (pre-AI).,5000.0,100000.0,Balance
+foundations_network_access,Network Access Bonus,Double,0.02,,+Access per extra Foundations industry.,0.0,0.2,Balance
+foundations_energy_toggle,Energy Grid Tooltip,Boolean,true,,Show energy grid status (supply/demand/ratio) in industry tooltips.,0.0,1,Balance
+foundations_energy_demand_scale,Energy Demand Scale,Double,1.0,,Scale factor for colony-size energy demand (1.0=vanilla; 0.5=half demand; 2.0=double demand).,0.5,2.0,Balance
+foundations_header_higgsfield_boost,PowerGen Boost,Header,PowerGen Boost,,,,,Balance
+foundations_boost_max_level,Maximum Boost Level,Int,3,,Maximum selectable PowerGen boost level.,1,5,Balance
+foundations_boost_power,Power per Boost Level,Int,2,,Additional grid supply per level.,0,10,Balance
+foundations_boost_production,Production per Boost Level,Double,10.0,,Percent bonus to powered base production per level.,0.0,100.0,Balance
+foundations_boost_upkeep,Upkeep per Boost Level,Double,25.0,,Percent of base PowerGen upkeep added per level.,0.0,200.0,Balance
+foundations_header_craft_toggles,Foundations Crafting Toggles,Header,Foundations Crafting Toggles,,,,,Foundations Crafting
+foundations_enable_crafting,Enable Biospore Crafting,Boolean,true,,Allow crafting Agrodome Biospores via Forge foundry.,,,Foundations Crafting
+foundations_enable_crafting_plasma,Enable Plasma Core Crafting,Boolean,true,,Allow crafting Plasma Forge Core via Forge foundry.,,,Foundations Crafting
+foundations_enable_crafting_router,Enable Quantum Router Crafting,Boolean,true,,Allow crafting Quantum Entanglement Router via Forge foundry.,,,Foundations Crafting
+foundations_enable_crafting_converter,Enable Matter Converter Crafting,Boolean,true,,Allow crafting Matter-Energy Converter via Forge foundry.,,,Foundations Crafting
+foundations_enable_crafting_genesis,Enable Genesis Core Crafting,Boolean,true,,Allow crafting Genesis Core via Forge foundry.,,,Foundations Crafting
+foundations_header_craft_costs,Foundations Crafting Costs,Header,Foundations Crafting Costs,,,,,Foundations Crafting
+foundations_biospores_org_cost,Biospores: Organics,Int,500,,Organics cost to craft Biospores.,0,10000,Foundations Crafting
+foundations_biospores_mach_cost,Biospores: Machinery,Int,50,,Heavy Machinery cost to craft Biospores.,0,10000,Foundations Crafting
+foundations_plasma_metals_cost,Plasma Core: Metals,Int,500,,Metals cost to craft Plasma Core.,0,10000,Foundations Crafting
+foundations_plasma_mach_cost,Plasma Core: Machinery,Int,50,,Machinery cost to craft Plasma Core.,0,10000,Foundations Crafting
+foundations_router_rare_metals_cost,Router: Transplutonics,Int,200,,Transplutonics cost to craft Router.,0,10000,Foundations Crafting
+foundations_router_mach_cost,Router: Machinery,Int,50,,Machinery cost to craft Router.,0,10000,Foundations Crafting
+foundations_converter_volatiles_cost,Converter: Volatiles,Int,200,,Volatiles cost to craft Converter.,0,10000,Foundations Crafting
+foundations_converter_mach_cost,Converter: Machinery,Int,50,,Machinery cost to craft Converter.,0,10000,Foundations Crafting
+foundations_genesis_volatiles_cost,Genesis: Volatiles,Int,500,,Volatiles cost to craft Genesis Core.,0,10000,Foundations Crafting
+foundations_genesis_mach_cost,Genesis: Machinery,Int,100,,Machinery cost to craft Genesis Core.,0,10000,Foundations Crafting
+foundations_bastion_metals,Bastion Core: Metals,Int,600,,Metals cost to craft Bastion Core.,0,10000,Foundations Crafting
+foundations_bastion_mach,Bastion Core: Machinery,Int,80,,Heavy Machinery cost to craft Bastion Core.,0,10000,Foundations Crafting
+foundations_bastion_core_amt,Bastion Core: Gamma Core,Int,1,,Gamma Core component cost to craft Bastion Core.,0,10,Foundations Crafting
+foundations_matrix_metals,Forge Matrix: Metals,Int,800,,Metals cost to craft Forge Matrix.,0,10000,Foundations Crafting
+foundations_matrix_mach,Forge Matrix: Machinery,Int,150,,Heavy Machinery cost to craft Forge Matrix.,0,10000,Foundations Crafting
+foundations_matrix_core_amt,Forge Matrix: Beta Core,Int,1,,Beta Core component cost to craft Forge Matrix.,0,10,Foundations Crafting
+foundations_header_domain_toggle,Domain Crafting Toggle,Header,Domain Crafting Toggle,,,,,Domain Crafting
+foundations_domain_enable,Enable Domain Crafting (Forge),Boolean,true,,Allow crafting ALL vanilla Domain specials via Forge UI.,,,Domain Crafting
+foundations_header_domain_nanoforge,Domain: Nanoforges,Header,Domain: Nanoforges,,,,,Domain Crafting
+foundations_domain_pristine_metals,Pristine Nanoforge: Tokens,Int,1000,,Foundations Token to craft Pristine Nanoforge via Forge.,0,5000,Domain Crafting
+foundations_domain_corrupted_metals,Corrupted Nanoforge: Tokens,Int,600,,Foundations Token to craft Corrupted Nanoforge.,0,5000,Domain Crafting
+foundations_header_domain_cores,Domain: Cores,Header,Domain: Cores,,,,,Domain Crafting
+foundations_domain_synchrotron_metals,Synchrotron: Tokens,Int,800,,Foundations Token to craft Synchrotron Core.,0,5000,Domain Crafting
+foundations_domain_catalytic_core_metals,Catalytic Core: Tokens,Int,600,,Foundations Token to craft Catalytic Core.,0,5000,Domain Crafting
+foundations_domain_cryo_metals,Cryo Engine: Tokens,Int,600,,Foundations Token to craft Cryoarithmetic Engine.,0,5000,Domain Crafting
+foundations_domain_coronal_metals,Coronal Tap: Tokens,Int,1200,,Foundations Token to craft Coronal Hypershunt Tap.,0,5000,Domain Crafting
+foundations_header_domain_structures,Domain: Structures,Header,Domain: Structures,,,,,Domain Crafting
+foundations_domain_fullerene_metals,Fullerene Spool: Tokens,Int,400,,Foundations Token to craft Fullerene Spool.,0,5000,Domain Crafting
+foundations_domain_fusion_lamp_metals,Fusion Lamp: Tokens,Int,700,,Foundations Token to craft Orbital Fusion Lamp.,0,5000,Domain Crafting
+foundations_domain_mantle_bore_metals,Mantle Bore: Tokens,Int,500,,Foundations Token to craft Autonomous Mantle Bore.,0,5000,Domain Crafting
+foundations_domain_soil_nanites_metals,Soil Nanites: Tokens,Int,400,,Foundations Token to craft Soil Nanites.,0,5000,Domain Crafting
+foundations_domain_biofactory_metals,Biofactory Embryo: Tokens,Int,600,,Foundations Token to craft Biofactory Embryo.,0,5000,Domain Crafting
+foundations_domain_plasma_dynamo_metals,Plasma Dynamo: Tokens,Int,500,,Foundations Token to craft Plasma Dynamo.,0,5000,Domain Crafting
+foundations_domain_drone_replicator_metals,Drone Replicator: Tokens,Int,400,,Foundations Token to craft Combat Drone Replicator.,0,5000,Domain Crafting
+foundations_domain_dealmaker_metals,Dealmaker: Tokens,Int,500,,Foundations Token to craft Dealmaker Holosuite.,0,5000,Domain Crafting
+foundations_bastion_ground_mult,Bastion Ground Defense Mult,Double,5,,Bastion chameleon ground defense multiplier.,1.0,20.0,Balance
+foundations_bastion_fleet_mult,Bastion Fleet Support Mult,Double,5,,Bastion chameleon fleet support multiplier.,1.0,20.0,Balance
+foundations_header_balance_token,Token Economy,Header,Token Economy (Forge),,,,,Foundations Tokens
+foundations_token_per_day_base,Token Base per Day,Int,5,,Base tokens minted per Forge per day.,1,10,Foundations Tokens
+foundations_token_cost_biospores, Biospores Token Cost,Int,500,,Tokens to craft Biospores.,0,1000,Foundations Tokens
+foundations_token_cost_plasma, Plasma Core Token Cost,Int,500,,Tokens to craft Plasma Core.,0,1000,Foundations Tokens
+foundations_token_cost_router, Router Token Cost,Int,500,,Tokens to craft Quantum Router.,0,1000,Foundations Tokens
+foundations_token_cost_converter, Converter Token Cost,Int,500,,Tokens to craft Matter Converter.,0,1000,Foundations Tokens
+foundations_token_cost_genesis, Genesis Token Cost,Int,500,,Tokens to craft Genesis Core.,0,1000,Foundations Tokens
+foundations_token_cost_bastion, Bastion Core Token Cost,Int,500,,Tokens to craft Bastion Core.,0,1000,Foundations Tokens
+foundations_token_cost_forge_matrix, Forge Matrix Token Cost,Int,500,,Tokens to craft Forge Matrix.,0,1000,Foundations Tokens
+foundations_token_cost_overload, Overload Core Token Cost,Int,1000,,Tokens to craft Overload Core.,0,1000,Foundations Tokens
+foundations_token_days_biospores, Biospores Days,Int,2,,Days to fabricate Biospores.,0,30,Foundations Tokens
+foundations_token_days_plasma, Plasma Core Days,Int,3,,Days to fabricate Plasma Core.,0,30,Foundations Tokens
+foundations_token_days_router, Router Days,Int,5,,Days to fabricate Router.,0,30,Foundations Tokens
+foundations_token_days_converter, Converter Days,Int,5,,Days to fabricate Converter.,0,30,Foundations Tokens
+foundations_token_days_genesis, Genesis Days,Int,7,,Days to fabricate Genesis Core.,0,30,Foundations Tokens
+foundations_token_days_bastion, Bastion Core Days,Int,10,,Days to fabricate Bastion Core.,0,30,Foundations Tokens
+foundations_token_days_forge_matrix, Forge Matrix Days,Int,12,,Days to fabricate Forge Matrix.,0,30,Foundations Tokens
+foundations_token_days_overload, Overload Core Days,Int,3,,Days to fabricate Overload Core.,0,30,Foundations Tokens
+foundations_header_system_general,System Settings,Header,System Settings,,,,,System
+foundations_restock_days,Restock Interval (Days),Double,15,,Subspace Node inventory refresh interval.,1.0,365.0,System

@@ -1,0 +1,34 @@
+{
+
+    "designTypeColors":{
+		"foundations_package": [40, 65, 137, 255],
+        "Foundations Remnant": [40, 65, 137, 255]
+
+	},
+
+    "graphics": {
+        "industries": {
+            "foundations_recycler": "graphics/industries/arc_fusion_recycler.png",
+            "foundations_purifier": "graphics/industries/fundamental_purifier.png",
+            "foundations_agrodome": "graphics/industries/foundational_agrodome.png",
+            "foundations_subspace_node": "graphics/industries/subspace_transaction_node.png",
+            "foundations_catalytic_reactor": "graphics/industries/catalytic_reactor.png",
+            "foundations_forge": "graphics/industries/foundations_forge.png",
+            "foundations_bastion": "graphics/industries/foundations_bastion_station.png",
+            "foundations_powergen_light": "graphics/industries/powergen_light.png",
+            "foundations_powergen_medium": "graphics/industries/powergen_medium.png",
+            "foundations_powergen_heavy": "graphics/industries/powergen_heavy.png"
+        },
+        "glow": {
+            "foundations_purifier": "graphics/industries/fundamental_purifier.png",
+            "foundations_subspace_node": "graphics/industries/subspace_transaction_node.png",
+            "foundations_bastion": "graphics/ships/stations/foundations_bastion.png"
+        }
+    },
+    "foundations_visuals": {
+        "glowIntensity": 0.55,
+        "networkGlowEnabled": true,
+        "bastionTrailEnabled": true,
+        "bastionSystemGlow": 0.8
+    }
+}
