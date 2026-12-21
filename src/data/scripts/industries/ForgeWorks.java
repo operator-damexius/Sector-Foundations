@@ -51,7 +51,7 @@ public class ForgeWorks extends BaseIndustry {
         }
         demand(Commodities.METALS, size);
         demand(Commodities.RARE_METALS, Math.max(1, size - 2));
-        demand("foundations_energy", 4);
+        demand(PowerGen.ENERGY_COMMODITY_ID, PowerGen.ENERGY_PER_INDUSTRY);
         supply(Commodities.HEAVY_MACHINERY, heavyMachinery);
         supply(Commodities.SUPPLIES, supplies);
         // Foundations Token - minted daily scaled by size + output (rare coin, only here)

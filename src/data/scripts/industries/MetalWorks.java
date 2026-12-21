@@ -33,7 +33,7 @@ public class MetalWorks extends BaseIndustry {
         demand(Commodities.HEAVY_MACHINERY, size);
         demand(Commodities.ORE, size + 2);
         demand(Commodities.RARE_ORE, size);
-        demand("foundations_energy", 4);
+        demand(PowerGen.ENERGY_COMMODITY_ID, PowerGen.ENERGY_PER_INDUSTRY);
 
         int baseMetalsBonus = 1;
         int baseRareBonus = -1;

@@ -6,7 +6,6 @@ import com.fs.starfarer.api.util.Misc;
 import data.scripts.SectorFoundationsPlugin;
 import data.scripts.campaign.FoundationsNetwork;
 import data.scripts.industries.PowerGen;
-import lunalib.lunaSettings.LunaSettings;
 import java.awt.Color;
 
 /**
@@ -40,7 +39,8 @@ public class FoundationsTooltipAPI {
         if (market == null || tooltip == null) return;
         boolean hasPowerGen = PowerGen.getPowerGenIndustry(market) != null;
         // Check Energy Grid Tooltip setting
-        boolean showEnergyGrid = LunaSettings.getBoolean(SectorFoundationsPlugin.MOD_ID, "foundations_energy_toggle");
+        Boolean showEnergyGridSetting = data.scripts.util.LunaCache.getBoolean(SectorFoundationsPlugin.MOD_ID, "foundations_energy_toggle");
+        boolean showEnergyGrid = showEnergyGridSetting == null || showEnergyGridSetting;
         if (!isFunctional) {
             tooltip.addPara("Requires PowerGen for full efficiency.", 10f, GRAY, "PowerGen");
             return;

@@ -49,7 +49,7 @@ public class ArcFusionRecycler extends BaseIndustry {
         }
 
         demand(Commodities.HEAVY_MACHINERY, size);
-        demand("foundations_energy", 4);
+        demand(PowerGen.ENERGY_COMMODITY_ID, PowerGen.ENERGY_PER_INDUSTRY);
         supply(Commodities.METALS, metalOutput);
         supply(Commodities.SUPPLIES, supplyOutput);
         supply(Commodities.FUEL, fuelOutput);

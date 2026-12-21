@@ -20,6 +20,8 @@ public class SubspaceTransactionNode extends BaseIndustry {
     public static final String MOD_ID = SectorFoundationsPlugin.MOD_ID;
     public static final String SETTING_ID_INCOME = "foundations_subspace_income";
     public static final String SETTING_ID_INCOME_MAX = "foundations_subspace_max";
+    public static final float DEFAULT_BASE_INCOME = 20000f;
+    public static final float DEFAULT_INCOME_CAP = 35000f;
     public static final float BASE_ACCESSIBILITY = 0.1f;
 
     @Override
@@ -30,7 +32,7 @@ public class SubspaceTransactionNode extends BaseIndustry {
         // Vanilla BaseIndustry.apply(true) already applies the AI-core upkeep discount.
 
         float energyRatio = PowerGen.getProductionMultiplier(market);
-        demand("foundations_energy", 4);
+        demand(PowerGen.ENERGY_COMMODITY_ID, PowerGen.ENERGY_PER_INDUSTRY);
 
         if (isFunctional()) {
             // Clear previous income mods before re-applying to avoid stale scaling
@@ -38,9 +40,9 @@ public class SubspaceTransactionNode extends BaseIndustry {
             getIncome().unmodifyMult(getModId());
             getIncome().unmodifyMult(getModId() + "_improve");
 
-            float baseIncome = getBaseIncome() * energyRatio;
+            float baseIncome = getBaseIncomeSetting() * energyRatio;
             float scaledIncome = baseIncome * (market.getSize() / 2f);
-            scaledIncome = Math.min(scaledIncome, getIncomeCap());
+            scaledIncome = Math.min(scaledIncome, getIncomeCapSetting());
             getIncome().modifyFlat(getModId(), scaledIncome, "Subspace Network Transfers");
 
             String aiCoreId = getAICoreId();
@@ -70,8 +72,9 @@ public class SubspaceTransactionNode extends BaseIndustry {
         }
     }
 
-    private float getBaseIncome() {
-        float baseIncome = 20000f;
+    /** Configured base income (Luna setting or default); shared with the economy API. */
+    public static float getBaseIncomeSetting() {
+        float baseIncome = DEFAULT_BASE_INCOME;
         if (Global.getSettings().getModManager().isModEnabled("lunalib")) {
             Float setting = LunaSettings.getFloat(MOD_ID, SETTING_ID_INCOME);
             if (setting != null) baseIncome = setting;
@@ -79,8 +82,8 @@ public class SubspaceTransactionNode extends BaseIndustry {
         return baseIncome;
     }
 
-    private float getIncomeCap() {
-        float cap = 35000f;
+    private static float getIncomeCapSetting() {
+        float cap = DEFAULT_INCOME_CAP;
         if (Global.getSettings().getModManager().isModEnabled("lunalib")) {
             Float setting = LunaSettings.getFloat(MOD_ID, SETTING_ID_INCOME_MAX);
             if (setting != null) cap = setting;
@@ -193,8 +196,8 @@ public class SubspaceTransactionNode extends BaseIndustry {
             }
             data.scripts.api.FoundationsTooltipAPI.addPowerStatus(tooltip, market, isFunctional());
             data.scripts.api.FoundationsTooltipAPI.addNetworkStatus(tooltip, market);
-            float scaledIncome = Math.min(getBaseIncome() * PowerGen.getProductionMultiplier(market) * (market.getSize() / 2f), getIncomeCap());
-            String capNote = scaledIncome >= getIncomeCap() ? " (capped)" : "";
+            float scaledIncome = Math.min(getBaseIncomeSetting() * PowerGen.getProductionMultiplier(market) * (market.getSize() / 2f), getIncomeCapSetting());
+            String capNote = scaledIncome >= getIncomeCapSetting() ? " (capped)" : "";
             tooltip.addPara("Subspace transfers: %s credits per month. Scales with colony size" + capNote + ".", 10f, Misc.getHighlightColor(), Misc.getWithDGS(scaledIncome));
         }
     }

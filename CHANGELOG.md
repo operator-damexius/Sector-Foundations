@@ -1,9 +1,20 @@
 # Sector Foundations - Full Update Changelog
 
-**Version:** `1.4.6`
+**Version:** `1.4.7`
 **Game:** `0.98a`
-**Jar:** `154212` bytes (70 classes, 8 industries, Luna 4 tabs, NativeUI port)
+**Jar:** `154140` bytes (70 classes, 8 industries, Luna 4 tabs, NativeUI port)
 **Date:** 2026-12-21
+
+## 41. Version Checker support, code-quality and performance pass (2026-12-21)
+- **Fix:** added `data/config/version/version_files.csv` listing `Sector_Foundations.version` - Version Checker only reads `.version` files listed there, so the mod was reported as unsupported.
+- **Compat:** `.version` gained `changelogURL` (plain-text `changelog.txt`) and a direct `directDownloadURL`, used by LunaLib's bundled version checker and TriOS.
+- **Code quality:** the six Foundations industries that hardcoded energy demand `4` now use `PowerGen.ENERGY_PER_INDUSTRY` / `ENERGY_COMMODITY_ID`.
+- **Code quality:** Subspace Node income defaults (`20000` / `35000`) and the Luna lookup now live once in `SubspaceTransactionNode`; `FoundationsEconomyAPI.getNodeIncome()` delegates to it and includes the energy-grid ratio like the industry does.
+- **Code quality:** removed dead `PowerGen.invalidateEnergyCache()`.
+- **Performance:** PowerGen boost settings and the tooltip energy toggle are read through `LunaCache` instead of hitting `LunaSettings` every tooltip frame; the toggle is now null-safe when LunaLib is disabled.
+- **Docs:** corrected Storm ship stats, Herald cascade range (`3000` su) and the Block Box flux bonus in the README; Energy Grid doc lists power modifiers and demand formula.
+- **Version:** `1.4.6` -> `1.4.7` (`mod_info.json`, `Sector_Foundations.version`, `FoundationsAPI`).
+- **Build:** recompiled 51 `.java` -> 70 `.class`, repacked the jar at 154,140 bytes.
 
 ## 40. API income sync, docs cleanup, version checker (2026-12-21)
 - **Fix:** `FoundationsEconomyAPI.getNodeIncome()` used stale values (`15000` base, `size/3`). It now matches `SubspaceTransactionNode` (`foundations_subspace_income` default `20000`, `size/2`, capped by `foundations_subspace_max`).

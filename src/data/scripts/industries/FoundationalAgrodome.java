@@ -50,7 +50,7 @@ public class FoundationalAgrodome extends BaseIndustry {
         if (isImproved()) food += 2;
 
         demand(Commodities.HEAVY_MACHINERY, size);
-        demand("foundations_energy", 4);
+        demand(PowerGen.ENERGY_COMMODITY_ID, PowerGen.ENERGY_PER_INDUSTRY);
         supply(Commodities.FOOD, food);
 
         Pair<String, Integer> deficit = getMaxDeficit(Commodities.HEAVY_MACHINERY);

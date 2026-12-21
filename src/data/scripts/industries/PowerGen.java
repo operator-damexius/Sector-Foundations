@@ -13,8 +13,8 @@ import com.fs.starfarer.api.util.Pair;
 import data.scripts.SectorFoundationsPlugin;
 import data.scripts.campaign.FoundationsNetwork;
 import data.scripts.util.CoreDescUtil;
+import data.scripts.util.LunaCache;
 import java.awt.Color;
-import lunalib.lunaSettings.LunaSettings;
 
 /**
  * POWERGEN - Power grid industry (bonus/multiplier style, like Heavy Industry).
@@ -95,22 +95,22 @@ public class PowerGen extends BaseIndustry {
     }
 
     public static int getMaxBoostLevel() {
-        Integer value = LunaSettings.getInt(MOD_ID, "foundations_boost_max_level");
+        Integer value = LunaCache.getInt(MOD_ID, "foundations_boost_max_level");
         return value == null ? 3 : Math.max(1, Math.min(5, value));
     }
 
     public static int getBoostPowerPerLevel() {
-        Integer value = LunaSettings.getInt(MOD_ID, "foundations_boost_power");
+        Integer value = LunaCache.getInt(MOD_ID, "foundations_boost_power");
         return value == null ? 2 : Math.max(0, value);
     }
 
     public static float getBoostProductionPercent() {
-        Float value = LunaSettings.getFloat(MOD_ID, "foundations_boost_production");
+        Float value = LunaCache.getFloat(MOD_ID, "foundations_boost_production");
         return value == null ? 10f : Math.max(0f, value);
     }
 
     public static float getBoostUpkeepPercent() {
-        Float value = LunaSettings.getFloat(MOD_ID, "foundations_boost_upkeep");
+        Float value = LunaCache.getFloat(MOD_ID, "foundations_boost_upkeep");
         return value == null ? 25f : Math.max(0f, value);
     }
 
@@ -183,7 +183,7 @@ public class PowerGen extends BaseIndustry {
         // Formula: 4 * (size / 5), modified by LunaLib settings.
         float scale = market.getSize() / 5f;
         // Apply LunaLib demand scale setting (1.0 = vanilla behavior)
-        Float configuredScale = LunaSettings.getFloat(MOD_ID, "foundations_energy_demand_scale");
+        Float configuredScale = LunaCache.getFloat(MOD_ID, "foundations_energy_demand_scale");
         scale *= configuredScale != null ? configuredScale : 1f;
         int baseDemand = count * ENERGY_PER_INDUSTRY;
         int scaledDemand = Math.max(count, Math.round(baseDemand * scale));
@@ -195,13 +195,6 @@ public class PowerGen extends BaseIndustry {
     private static final java.util.Map<String, Integer> energyCacheSupply = new java.util.HashMap<>();
     private static final java.util.Map<String, Integer> energyCacheDemand = new java.util.HashMap<>();
     private static final long ENERGY_CACHE_TTL_MS = 500;
-
-    private static void invalidateEnergyCache(MarketAPI market) {
-        if (market == null) return;
-        energyCacheTime.remove(market.getId());
-        energyCacheSupply.remove(market.getId());
-        energyCacheDemand.remove(market.getId());
-    }
 
     /** Returns energy ratio (0.0 to 1.0) - fraction of demand met by supply. */
     public static float getEnergyRatio(MarketAPI market) {

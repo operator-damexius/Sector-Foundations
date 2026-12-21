@@ -42,7 +42,7 @@ public class CatalyticBiomassReactor extends BaseIndustry {
 
         demand(Commodities.HEAVY_MACHINERY, size - 1);
         demand(Commodities.ORGANICS, size + 1);
-        demand("foundations_energy", 4);
+        demand(PowerGen.ENERGY_COMMODITY_ID, PowerGen.ENERGY_PER_INDUSTRY);
         supply(Commodities.VOLATILES, volatilesOutput);
 
         Pair<String, Integer> deficit = getMaxDeficit(Commodities.HEAVY_MACHINERY, Commodities.ORGANICS);
