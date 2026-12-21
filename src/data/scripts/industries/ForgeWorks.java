@@ -14,7 +14,7 @@ import data.scripts.util.CoreDescUtil;
 import java.awt.Color;
 import lunalib.lunaSettings.LunaSettings;
 
-public class FoundationsForge extends BaseIndustry {
+public class ForgeWorks extends BaseIndustry {
 
     public static final String MOD_ID = SectorFoundationsPlugin.MOD_ID;
     public static final String SETTING_ID_POLLUTION = "foundations_pollution";

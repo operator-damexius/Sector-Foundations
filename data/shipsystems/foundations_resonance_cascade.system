@@ -1,0 +1,44 @@
+{
+    "id":"foundations_resonance_cascade",
+    "type":"STAT_MOD",
+    "aiType":"CUSTOM",
+    "aiScript":"data.scripts.shipsystems.ResonanceCascadeAI",
+    
+    "statsScript":"data.scripts.shipsystems.ResonanceCascadeStats",
+
+    "jitterUnderColor":[100,0,25,155],
+    "jitterUnderCopies":25,
+    "jitterUnderMinRange":0,
+    "jitterUnderRange":30,
+    "jitterUnderRangeRadiusFraction":0,
+    
+    "jitterColor":[255,75,110,55],
+    "jitterCopies":5,
+    "jitterMinRange":0,
+    "jitterRange":15,
+    "jitterRangeRadiusFraction":0,
+    
+    "weaponGlowColor":[150,0,30,155],
+    "weaponTypes":[ENERGY, BALLISTIC, MISSILE],
+    
+    "engineGlowColor":[150,0,30,255],
+    "engineGlowContrailColor":[100,0,25,50],
+    "engineGlowLengthMult":2,
+    "engineGlowWidthMult":1.5,
+    "engineGlowGlowMult":2,
+
+    "soundFilterType":"LOWPASS",
+    "soundFilterGain":0.8,
+    "soundFilterGainHF":0.25,
+    
+    "useSound":"system_emp_emitter_activate",
+    "loopSound":"system_high_energy_focus_loop",
+    "outOfUsesSound":"gun_out_of_ammo",
+
+    "aiHints":{
+        "threatRange":3000,
+        "threatAmount":600,
+        "threatAngle":0,
+        "threatArc":360
+    }
+}

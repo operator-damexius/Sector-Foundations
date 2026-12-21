@@ -3,6 +3,7 @@ package data.scripts.api;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Conditions;
+import data.scripts.util.FoundationsLog;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -58,7 +59,9 @@ public class FoundationsConditionsAPI {
                 Boolean s = lunalib.lunaSettings.LunaSettings.getBoolean(MOD_ID, SETTING_POLLUTION);
                 if (s != null) return s;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.pollutionSetting", "Failed to read pollution setting; defaulting to enabled.", e);
+        }
         return true;
     }
 
@@ -68,7 +71,9 @@ public class FoundationsConditionsAPI {
                 Boolean s = lunalib.lunaSettings.LunaSettings.getBoolean(MOD_ID, SETTING_ALIEN_LIFE);
                 if (s != null) return s;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.alienLifeSetting", "Failed to read alien life setting; defaulting to enabled.", e);
+        }
         return true;
     }
 
@@ -76,7 +81,8 @@ public class FoundationsConditionsAPI {
         if (market == null) return false;
         try {
             return market.hasCondition(Conditions.HABITABLE);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.isHabitable", "Failed to check habitable condition.", e);
             return false;
         }
     }
@@ -89,7 +95,8 @@ public class FoundationsConditionsAPI {
             if (population == null) return false;
             com.fs.starfarer.api.campaign.SpecialItemData data = population.getSpecialItem();
             return data != null && PORTAL_ITEM_ID.equals(data.getId());
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.hasCoronalPortal", "Failed to check for Coronal Portal.", e);
             return false;
         }
     }
@@ -104,14 +111,18 @@ public class FoundationsConditionsAPI {
         try {
             Object o = market.getMemoryWithoutUpdate().get(SOURCES_KEY);
             if (o instanceof Set) return (Set<String>) o;
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.getSources", "Failed to read pollution sources from market memory.", e);
+        }
         return new HashSet<>();
     }
 
     private static void setSources(MarketAPI market, Set<String> sources) {
         try {
             market.getMemoryWithoutUpdate().set(SOURCES_KEY, sources);
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.setSources", "Failed to write pollution sources to market memory.", e);
+        }
     }
 
     /**
@@ -150,7 +161,9 @@ public class FoundationsConditionsAPI {
                 if (ind == null || !ind.isFunctional()) continue;
                 if (isPolluter(ind.getId()) && !getSources(market).isEmpty()) return true;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.hasActivePolluters", "Failed to scan industries for active polluters.", e);
+        }
         return !getSources(market).isEmpty();
     }
 
@@ -165,7 +178,9 @@ public class FoundationsConditionsAPI {
                 // Only remove when WE have no sources left (never touch foreign pollution)
                 market.removeCondition(Conditions.POLLUTION);
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.refreshPollution", "Failed to refresh pollution condition.", e);
+        }
     }
 
     // ---- Alien life ----
@@ -174,7 +189,8 @@ public class FoundationsConditionsAPI {
         if (market == null) return false;
         try {
             return market.hasCondition(data.scripts.campaign.conditions.AlienLife.CONDITION_ID);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.hasAlienLife", "Failed to check alien life condition.", e);
             return false;
         }
     }
@@ -187,7 +203,9 @@ public class FoundationsConditionsAPI {
                 market.addCondition(data.scripts.campaign.conditions.AlienLife.CONDITION_ID);
             }
             market.getMemoryWithoutUpdate().set(ALIEN_FLAG, true);
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.seedAlienLife", "Failed to seed alien life condition.", e);
+        }
     }
 
     /** Remove alien life previously seeded through this API. */
@@ -200,6 +218,8 @@ public class FoundationsConditionsAPI {
                 }
                 market.getMemoryWithoutUpdate().unset(ALIEN_FLAG);
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("conditions.removeAlienLife", "Failed to remove alien life condition.", e);
+        }
     }
 }

@@ -7,9 +7,9 @@ import com.fs.starfarer.api.impl.campaign.econ.impl.BaseInstallableItemEffect;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 
-public class PurifierItemEffect extends BaseInstallableItemEffect {
+public class MetalworksItemEffect extends BaseInstallableItemEffect {
 
-    public PurifierItemEffect(String id) {
+    public MetalworksItemEffect(String id) {
         super(id);
     }
 

@@ -14,7 +14,6 @@ public class LunaCache {
     private static long lastRefresh = 0L;
 
     private static void refreshIfNeeded() {
-        if (cache.isEmpty()) return;
         long sysNow = System.currentTimeMillis();
         if (sysNow - lastRefresh < 2000) return;
         cache.clear();

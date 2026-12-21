@@ -1,6 +1,6 @@
 # Sector Foundations - Modder Reference
 
-How to build add-ons that integrate with Sector Foundations (`sector_foundations`, v1.4.4, Starsector 0.98a).
+How to build add-ons that integrate with Sector Foundations (`sector_foundations`, v1.4.5, Starsector 0.98a).
 All API classes live in `data.scripts.api` inside `jars/Sector_Foundations.jar`.
 
 ## 1. Setup
@@ -81,7 +81,7 @@ r.condition = market -> market != null && market.getSize() >= 5; // optional gat
 FoundationsRecipeAPI.addRecipe(r);
 ```
 
-- `foundations_token` is the Forge's own currency, minted daily by the Foundations Forge.
+- `foundations_token` is the Forge's own currency, minted daily by the Forge Works.
 - Costs are removed from the player fleet cargo when fabricating; one item is added per craft.
 - Built-in recipes can be re-read from LunaLib with `FoundationsRecipeAPI.reloadFromLuna()`.
 - Custom recipes show up in the Forge's **Open Tech Foundry** terminal.

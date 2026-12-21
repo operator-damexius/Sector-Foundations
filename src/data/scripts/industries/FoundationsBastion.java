@@ -2,8 +2,14 @@ package data.scripts.industries;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.combat.MutableStat;
+import com.fs.starfarer.api.campaign.econ.Industry;
+import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.impl.campaign.econ.impl.OrbitalStation;
+import com.fs.starfarer.api.impl.campaign.ids.Conditions;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
+import com.fs.starfarer.api.impl.campaign.intel.bases.LuddicPathCellsIntel;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import data.scripts.SectorFoundationsPlugin;
@@ -12,6 +18,12 @@ import data.scripts.campaign.FoundationsNetwork;
 public class FoundationsBastion extends OrbitalStation {
 
     public static final String MOD_ID = SectorFoundationsPlugin.MOD_ID;
+    public static final String INDUSTRY_ID = "foundations_bastion";
+    public static final int MAX_LEVEL = 3;
+    private static final String SECURITY_KEY = "$foundations_bastion_security";
+    private static final String POWER_KEY = "$foundations_bastion_power";
+    private static final String SECURITY_MOD = "foundations_bastion_security";
+    private static final String UPKEEP_MOD = "foundations_bastion_terminal";
 
     @Override
     public void apply() {
@@ -20,7 +32,7 @@ public class FoundationsBastion extends OrbitalStation {
         boolean functional = isFunctional();
         // PowerGen is always-on bonus power - Bastion always at full strength
         // Bastion does not draw from the energy grid; its output is unaffected by supply.
-        // 5x ground defense + chameleon anti-Luddic spy field - actively purges Pather cells
+        // 5x ground defense + chameleon field
         // Mults come from FoundationsSupportAPI (single source - other mods can register too)
         // Scale by colony size: size 5 = 5x baseline; larger colonies get more, smaller get less
         float scale = 1f;
@@ -30,8 +42,12 @@ public class FoundationsBastion extends OrbitalStation {
             scale = Math.max(0.8f, Math.min(1.4f, 1f + (size - 5) * 0.15f));
         }
         if (market != null) {
-            float apiGround = data.scripts.api.FoundationsSupportAPI.getGroundDefenseMult(market) * scale;
-            float apiFleet = data.scripts.api.FoundationsSupportAPI.getFleetSupportMult(market) * scale;
+            restoreLegacyConditions(market);
+            int power = functional ? getPowerLevel(market) : 0;
+            float powerMult = 1f + power * 0.25f;
+            float apiGround = data.scripts.api.FoundationsSupportAPI.getGroundDefenseMult(market) * scale * powerMult;
+            float apiFleet = data.scripts.api.FoundationsSupportAPI.getFleetSupportMult(market) * scale * powerMult;
+            applyTerminalModifiers(market, getUpkeep(), functional);
             // Bastion always at full strength - no brownouts
             com.fs.starfarer.api.combat.StatBonus mod = market.getStats().getDynamic().getMod(Stats.GROUND_DEFENSES_MOD);
             if (mod != null) mod.modifyMult(getModId(), apiGround, "Bastion chameleon field");
@@ -45,18 +61,8 @@ public class FoundationsBastion extends OrbitalStation {
                 if (droneMod != null) droneMod.unmodifyMult(getModId() + "_drone");
             }
             if (functional) {
-                // Chameleon: Luddic infiltration resistance - suppress these conditions while operational.
-                if (market.hasCondition("pather_cells")) {
-                    market.removeCondition("pather_cells");
-                    market.getMemoryWithoutUpdate().set("$pather_cells_removed_by_bastion", true);
-                }
-                if (market.hasCondition("luddic_majority")) {
-                    market.removeCondition("luddic_majority");
-                    market.getMemoryWithoutUpdate().set("$luddic_majority_suppressed", true);
-                }
                 market.getMemoryWithoutUpdate().set("$foundations_chameleon_active", true);
             } else {
-                restoreSuppressedConditions();
                 market.getMemoryWithoutUpdate().unset("$foundations_chameleon_active");
             }
         }
@@ -76,8 +82,10 @@ public class FoundationsBastion extends OrbitalStation {
             }
             com.fs.starfarer.api.combat.StatBonus fleetMod = market.getStats().getDynamic().getMod(Stats.FLEET_GROUND_SUPPORT);
             if (fleetMod != null) fleetMod.unmodifyMult(getModId());
+            market.getStability().unmodifyFlat(SECURITY_MOD);
+            getUpkeep().unmodifyPercent(UPKEEP_MOD);
             market.getMemoryWithoutUpdate().unset("$foundations_chameleon_active");
-            restoreSuppressedConditions();
+            restoreLegacyConditions(market);
             FoundationsNetwork.unapply(market);
         }
         if (stationFleet != null && stationFleet.getFlagship() != null) {
@@ -85,10 +93,14 @@ public class FoundationsBastion extends OrbitalStation {
         }
     }
 
-    private void restoreSuppressedConditions() {
-        if (market == null) return;
+    public static void restoreLegacyConditions(MarketAPI market) {
         if (market.getMemoryWithoutUpdate().getBoolean("$pather_cells_removed_by_bastion")) {
-            if (!market.hasCondition("pather_cells")) market.addCondition("pather_cells");
+            LuddicPathCellsIntel intel = getActiveCells(market);
+            if (!market.hasCondition(Conditions.PATHER_CELLS) && intel != null) {
+                market.addCondition(Conditions.PATHER_CELLS, intel);
+            } else if (!market.hasCondition(Conditions.PATHER_CELLS) && intel == null) {
+                Global.getLogger(FoundationsBastion.class).warn("Cannot restore legacy Bastion Pather cells: no cell intel on " + market.getName());
+            }
             market.getMemoryWithoutUpdate().unset("$pather_cells_removed_by_bastion");
         }
         if (market.getMemoryWithoutUpdate().getBoolean("$luddic_majority_suppressed")) {
@@ -97,6 +109,64 @@ public class FoundationsBastion extends OrbitalStation {
         }
     }
 
+    public static int getSecurityLevel(MarketAPI market) {
+        return Math.max(0, Math.min(MAX_LEVEL, market.getMemoryWithoutUpdate().getInt(SECURITY_KEY)));
+    }
+
+    public static int getPowerLevel(MarketAPI market) {
+        return Math.max(0, Math.min(MAX_LEVEL, market.getMemoryWithoutUpdate().getInt(POWER_KEY)));
+    }
+
+    private static void applyTerminalModifiers(MarketAPI market, MutableStat upkeep, boolean functional) {
+        int security = functional ? getSecurityLevel(market) : 0;
+        int power = functional ? getPowerLevel(market) : 0;
+        if (security > 0) {
+            market.getStability().modifyFlat(SECURITY_MOD, security, "Bastion security");
+        } else {
+            market.getStability().unmodifyFlat(SECURITY_MOD);
+        }
+        if (security + power > 0) {
+            upkeep.modifyPercent(UPKEEP_MOD, (security + power) * 25f, "Bastion terminal");
+        } else {
+            upkeep.unmodifyPercent(UPKEEP_MOD);
+        }
+    }
+
+    private static void requireFunctionalBastion(MarketAPI market) {
+        Industry bastion = market == null ? null : market.getIndustry(INDUSTRY_ID);
+        if (market == null || !market.isPlayerOwned() || bastion == null || !bastion.isFunctional()) {
+            throw new IllegalStateException("A functional Bastion on a player-owned colony is required.");
+        }
+    }
+
+    public static void setTerminalLevel(MarketAPI market, boolean security, int level) {
+        requireFunctionalBastion(market);
+        if (level < 0 || level > MAX_LEVEL) throw new IllegalArgumentException("Invalid Bastion level: " + level);
+        market.getMemoryWithoutUpdate().set(security ? SECURITY_KEY : POWER_KEY, level);
+        market.reapplyIndustries();
+    }
+
+    private static LuddicPathCellsIntel getActiveCells(MarketAPI market) {
+        if (market == null) return null;
+        for (IntelInfoPlugin entry : Global.getSector().getIntelManager().getIntel(LuddicPathCellsIntel.class)) {
+            LuddicPathCellsIntel intel = (LuddicPathCellsIntel) entry;
+            if (intel.getMarket() == market && !intel.isEnding() && !intel.isEnded()) return intel;
+        }
+        return null;
+    }
+
+    public static boolean hasActiveCells(MarketAPI market) {
+        return getActiveCells(market) != null;
+    }
+
+    public static void eliminateCells(MarketAPI market) {
+        requireFunctionalBastion(market);
+        LuddicPathCellsIntel intel = getActiveCells(market);
+        if (intel == null) {
+            throw new IllegalStateException("No active Pather cell intel is available for this colony.");
+        }
+        intel.endImmediately();
+    }
     private boolean hasDroneCore() {
         return special != null && ("drone_replicator".equals(special.getId()) || "foundations_bastion_core".equals(special.getId()));
     }
@@ -191,12 +261,13 @@ public class FoundationsBastion extends OrbitalStation {
             // Show effective ground defense mult, scaled by colony size (same formula as apply())
             int size = market.getSize();
             float scale = Math.max(0.8f, Math.min(1.4f, 1f + (size - 5) * 0.15f)); // size 3→0.8x, size 5→1.0x baseline, size 8→1.4x
-            float ground = data.scripts.api.FoundationsSupportAPI.getGroundDefenseMult(market) * scale;
-            float fleet = data.scripts.api.FoundationsSupportAPI.getFleetSupportMult(market) * scale;
+            float powerMult = 1f + getPowerLevel(market) * 0.25f;
+            float ground = data.scripts.api.FoundationsSupportAPI.getGroundDefenseMult(market) * scale * powerMult;
+            float fleet = data.scripts.api.FoundationsSupportAPI.getFleetSupportMult(market) * scale * powerMult;
             if (hasDroneCore()) {
                 ground *= 1.25f;
             }
-            tooltip.addPara("Chameleon field: %s ground defense and %s fleet support. Luddic infiltrators disrupted - Pather cells cannot establish.", 10f, Misc.getPositiveHighlightColor(), formatMultiplier(ground), formatMultiplier(fleet));
+            tooltip.addPara("Chameleon field: %s ground defense and %s fleet support. Use the Bastion terminal to manage security and eliminate Pather cells.", 10f, Misc.getPositiveHighlightColor(), formatMultiplier(ground), formatMultiplier(fleet));
         }
     }
 

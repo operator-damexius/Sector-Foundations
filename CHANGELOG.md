@@ -1,9 +1,37 @@
 # Sector Foundations - Full Update Changelog
 
-**Version:** `1.4.4`
+**Version:** `1.4.5`
 **Game:** `0.98a`
-**Jar:** `111645` bytes (54 classes, 8 industries, Luna 4 tabs, NativeUI port)
-**Date:** 2026-12-01
+**Jar:** `150236` bytes (69 classes, 8 industries, Luna 4 tabs, NativeUI port)
+**Date:** 2026-12-17
+
+## 39. Domain Foundry costs, live craft toggles, network intel (2026-12-17)
+- **Balance fix:** The Domain Foundry replicated artifacts for **free** (no material cost and no gate) after the NativeUI port - a pristine nanoforge or hypershunt tap could be taken on day one. Domain recipes now charge the same Luna-tunable commodities as the legacy industry dialog (`foundations_domain_*` keys), so `FoundationsNativeCraftPanel` and `ForgeWorksDomainDialog` agree.
+- **Fix:** The `foundations_enable_crafting*` Luna toggles were defined but never read. `FoundationsRecipeAPI.getRecipes()` now filters out disabled built-in recipes, and Bastion Core / Forge Matrix / Overload Core gained their own toggles.
+- **Fix:** `foundations_domain_enable` was only honored by the legacy dialog. The NativeUI Domain Foundry now hides its catalogue when Domain crafting is disabled.
+- **Fix:** `NETWORK_5` can refire after `FoundationsEventAPI.resetTransitions()` on load, re-adding a supply intel entry every time. The listener now detects an existing `FoundationsSupplyIntel` for the same market before adding another.
+- **Fix:** Version-migration loop used `m == null || m.isPlayerOwned()` and could call `FoundationsNetwork.apply(null)`, aborting the rest of the loop. Now `m != null && m.isPlayerOwned()`.
+- **New:** Persistent `FoundationsNetworkIntel` entry: linked-facility count, live accessibility/income/stability bonuses, thresholds, and the player's Foundations markets. It is registered once per save and is the "See Intel" target referenced by the Alien Life tooltip.
+- **Content:** The Herald's standard variant now carries 4 wings (2 Wasp, 2 Terminator) instead of launching its four bays empty.
+- **Fix:** The procgen Foundations Cache used the non-existent vanilla entity type `derelict_cache`, so it never spawned. It now uses the salvageable `cargo_pod_special` pod, null-guards its cargo, and is also attempted on load so existing saves receive it once.
+- **Cleanup:** Removed the dead `foundations_restock_days` Luna setting (the submarket was removed in build 24).
+- **Docs:** README no longer references the removed submarket, `FoundationsFleetFactory`, Shielded Dome/Network Uplink hullmods or the unpublished `foundations_arc` weapon; item count corrected to 8.
+- **Version:** `1.4.4` -> `1.4.5` (`mod_info.json`, `Sector_Foundations.version`, `FoundationsAPI`).
+- **Build:** recompiled 50 `.java` -> 69 `.class`, repacked the jar at 150,236 bytes.
+
+## 39. Herald balance pass (2026-12-17)
+- **Combat stats:** brought the Herald back into strong-but-fair capital range - hitpoints `12000 -> 16000`, armor `3600 -> 1600`, max flux `90000 -> 68000`, flux dissipation `1000 -> 3300`, max speed `20 -> 30`, shield efficiency `0.1 -> 0.55`, shield upkeep `0.06 -> 0.55`. The old armor/shield values were 2-10x outside every vanilla capital; flux is deliberately left high by request.
+- **Combat readiness:** peak CR time stays strong at `1200s` (vanilla capitals are 600-720), CR loss/sec `1 -> 0.25`, CR to deploy `60 -> 20`, CR/day `0.5 -> 4`.
+- **Logistics:** supplies/rec `0.25 -> 50` and supplies/mo `8 -> 50` (both were nonsensical for a capital); max burn kept very high at `20` by request.
+- Kept the ship's identity: 4 fighter bays, Hybrid Rangefinder Computer, Resonance Cascade.
+- **Resonance Cascade:** range `4000 -> 3000`, arcs per target `25 -> 12`, hull damage `1000 -> 600`, EMP `100000 -> 40000`. The burst now grounds every enemy in range - `forceOverload(4s)` plus engine flameout - and cuts them to `50%` of their remaining hitpoints.
+
+## 38. Housekeeping: stray backup, build script, stale artifacts (2026-12-17)
+- **Cleanup:** removed stray `data/hulls/foundations_herald.ship.bak` (stale backup, missing the Quantum Power hullmod; current hull kept).
+- **Fix:** `build/repack.ps1` failed to find `jar.exe` on machines where `javac` resolves to the Oracle javapath shim (which has no `jar.exe`). It now prefers `jar.exe` on PATH, then `$env:JAVA_HOME`, then the newest JDK under Program Files, then javac's own folder.
+- **Cleanup:** removed stale `build/sources.txt` (absolute paths) and binary `build/javac_out.txt`.
+- **Docs:** dropped the README "Known issue" about the `versionURL` 404 - that was already fixed (entries 24 and 17) and the URL no longer exists.
+- **Build:** recompiled 49 `.java` → 68 `.class` and repacked the jar.
 
 ## 37. PowerGen rename scaffold (2026-12-05)
 - **Rename (mechanical, no balance changes):** Higgsfield energy line is now **PowerGen** - Light Generator > Medium Generator > Heavy Generator. Class `HiggsfieldEnergy` -> `data.scripts.industries.PowerGen`; `HiggsfieldManagementDialog` -> `PowerGenManagementDialog`.
@@ -30,7 +58,7 @@
 - **Build:** recompiled 43 `.java` → 54 `.class`, repacked jar at 111,597 bytes.
 
 ## 34. Unique Foundry Industry Name (2026-12-01)
-- **Fix:** Renamed the `foundations_forge` industry from "Field Works" to "Foundations Forge" in `data/campaign/industries.csv`. The old name collided with another mod's industry label, making the Tech/Domain Foundry menu appear to belong to multiple places. The option provider was already gated to `foundations_forge` only; now the owning industry is unambiguous.
+- **Fix:** Renamed the `foundations_forge` industry from "Field Works" to "Forge Works" in `data/campaign/industries.csv`. The old name collided with another mod's industry label, making the Tech/Domain Foundry menu appear to belong to multiple places. The option provider was already gated to `foundations_forge` only; now the owning industry is unambiguous.
 
 ## 33. Foundry Terminal Data + Title Fix (2026-12-01)
 - **Bug fix:** Tech/Domain Foundry always showed "No fabricator entries". `RecipeList.getDataList()` returned its own never-populated `items` list; it now returns the panel's loaded `recs`, so both built-in and Domain recipes appear.
@@ -53,13 +81,13 @@
 
 ## 30. Sloppy Work Cleanup & Brownout Dead Code Removal (2026-11-28)
 - **Cleanup:** Removed dead `foundations_emergency_power` Luna setting (brownout system removed)
-- **Cleanup:** Removed dead `unmodifyFlat("foundations_brownout_forge")` from FoundationsForge.apply() and unapply()
+- **Cleanup:** Removed dead `unmodifyFlat("foundations_brownout_forge")` from ForgeWorks.apply() and unapply()
 - **Cleanup:** Removed dead `unmodifyFlat("foundations_brownout_bastion")` and `unmodifyMult("bastion_brownout|_armor")` from FoundationsBastion
 - **Cleanup:** Removed dead BROWNOUT_START/BROWNOUT_END event listeners from SectorFoundationsPlugin
 - **Cleanup:** Removed empty `checkBrownoutTransition()` from FoundationsEventAPI and its call from FoundationsNetwork
 - **Cleanup:** HiggsfieldEnergy tooltip now calls `computePower()` instead of duplicating power logic inline
 - **Cleanup:** HiggsfieldEnergy.getInstalledItemBonusId() uses `isHiggsfieldId()` instead of inline startsWith
-- **Fix:** FoundationsForge token mint now scaled by energyRatio (was unscaled)
+- **Fix:** ForgeWorks token mint now scaled by energyRatio (was unscaled)
 - **Fix:** Subspace Transaction Node now demands `foundations_energy` (was counted in demand but never demanded it)
 - **Fix:** Foundations Bastion now demands `foundations_energy` (was counted in demand but never demanded it)
 - **Fix:** Tempest MIVEC variants now specify `"system": "drone_strike"` — fixes NPE on title screen render (ship system was null)
@@ -69,9 +97,9 @@
 - **Feature:** New playable frigate `Tempest MIVEC` (`foundations_tempest`) — vanilla Tempest copy with quantum upgrades
 - **Feature:** Quantum storage — cargo hold + fuel capacity increased to `20000` each (`data/hulls/ship_data.csv`)
 - **Feature:** Quantum speed — top speed `300` su/s, acceleration `350`, max burn `16` (was `180`/`200`/`11`)
-- **Feature:** New hullmod `Foundations Quantum Power` (`foundations_quantum_power`) — weapons fire 2× faster (energy/ballistic/missile RoF), engine more powerful (+75 su/s max speed, +100 acceleration, +75 deceleration)
-- **Feature:** Both `foundations_tempest_Attack` and `foundations_tempest_Starting` variants include `foundations_quantum_power`
-- **New class:** `FoundationsQuantumPower.java` — `data.scripts.hullmods.FoundationsQuantumPower`
+- **Feature:** New hullmod `Block Box` (`foundations_quantum_power`) — weapons fire 2× faster (energy/ballistic/missile RoF), engine more powerful (+75 su/s max speed, +100 acceleration, +75 deceleration)
+- **Feature:** The Storm and Herald hulls include `foundations_quantum_power` as a built-in Block Box hullmod.
+- **New class:** `BlockBox.java` — `data.scripts.hullmods.BlockBox`
 - **Build:** recompiled 43 `.java` → 53 `.class`, repacked jar at 100,286 bytes
 
 ## 28. Energy Core Commodity & Industry Energy Demand (2026-11-27)
@@ -125,7 +153,7 @@
 - **Build:** recompiled 46 `.java` → 53 `.class`, repacked jar at 110,581 bytes
 
 ## 23. UI Fixes: Item Descriptions (2026-11-25)
-- **Bug fix:** Removed "Installable in:" lines from all special item descriptions for vanilla-style tooltips (`BiosporesItemEffect`, `PurifierItemEffect`, `RouterItemEffect`, `ConverterItemEffect`, `GenesisCoreItemEffect`, `BastionCoreItemEffect`, `ForgeMatrixItemEffect`, `OverloadCoreItemEffect`)
+- **Bug fix:** Removed "Installable in:" lines from all special item descriptions for vanilla-style tooltips (`BiosporesItemEffect`, `MetalworksItemEffect`, `RouterItemEffect`, `ConverterItemEffect`, `GenesisCoreItemEffect`, `BastionCoreItemEffect`, `ForgeMatrixItemEffect`, `OverloadCoreItemEffect`)
 - **Build:** recompiled 47 `.java` → 54 `.class`, repacked jar at 115,384 bytes
 
 ## 19. Version 1.4.2 Release (2026-11-24)
@@ -235,14 +263,14 @@ Eleven successive passes covering **Bugs → System → Compatibility/Code Quali
 ## 4. Content / UX & Integration / Perf (Batch 4)
 - **Special items tiered** `data/campaign/special_items.csv:2` `500k×5` → `Biospores 60000`, `Plasma 100000`, `Router 150000`, `Converter 120000`, `Genesis 250000` (vanilla Nanoforge 50k/250k scale) + `100→1000` stack + `colony_item, codex_unlockable` all + `foundations_package` later.
 - **Codex RESOURCE** `data/strings/descriptions.csv:7` added 5 `RESOURCE` entries for craft recipe lore.
-- **Ore abundance** `src/data/scripts/industries/FundamentalPurifier.java:24` `getOreBonus()`/`getRareOreBonus()` checks `Conditions.ORE_ULTRARICH` etc (`+2 ultrarich`, `+1 abundant/rich`, `-1 sparse`) to `metalsSupply`/`rareMetalsSupply` + tooltip `addPostDemandSection:176`. Added `Conditions` import.
+- **Ore abundance** `src/data/scripts/industries/MetalWorks.java:24` `getOreBonus()`/`getRareOreBonus()` checks `Conditions.ORE_ULTRARICH` etc (`+2 ultrarich`, `+1 abundant/rich`, `-1 sparse`) to `metalsSupply`/`rareMetalsSupply` + tooltip `addPostDemandSection:176`. Added `Conditions` import.
 - **Starter + hooks** `SectorFoundationsPlugin.java:52` `onNewGameAfterProcGen` grants 1x `foundations_biospores` once via `$foundations_starter_given`, `onNewGameAfterTimePass` logs `Nexerelin`/`MagicLib` detection.
 **Build:** `47024` bytes.
 
 ## 5. Balance (Batch 5)
 - `data/campaign/industries.csv:2` vs vanilla `Farming 15/1`, `Refining 45/3`, `Heavy 100/12`: `Recycler 100→60/12→8`, `Purifier 60→35/3→4`, `Agrodome 15→18/1→2` `EXTREME→MEDIUM`, `Node 90→60` `5 upkeep`, `Catalytic 100→50/6→5`.
 - `SubspaceTransactionNode.java:38` capped `scaledIncome = min(base*size/3, getIncomeCap())` via `LunaSettings.csv:26` `foundations_subspace_max 35000` (`5000-100000`). `getIncomeCap()` + tooltip `(capped)`.
-- **Item effects precise** `BiosporesItemEffect.java:18` `getSupplyBonus`→`supply("food").getQuantity().modifyFlat`, `PurifierItemEffect.java:17` split to `metals`+`rare_metals`, `RouterItemEffect.java:18` market null guard.
+- **Item effects precise** `BiosporesItemEffect.java:18` `getSupplyBonus`→`supply("food").getQuantity().modifyFlat`, `MetalworksItemEffect.java:17` split to `metals`+`rare_metals`, `RouterItemEffect.java:18` market null guard.
 - **Cores differentiated** `FoundationalAgrodome.java:43` Alpha `+1→+2`, Beta `+1` kept, `addAlphaCoreDescription:132` `1→2 units`.
 - `data/campaign/drop_groups.csv:1` added `genesis_core rare_tech_low 1`, `biospores extended 5→2` + tiered `rare_tech_low 2/2/1/1/1`.
 **Build:** `47544` bytes.
@@ -252,14 +280,14 @@ Eleven successive passes covering **Bugs → System → Compatibility/Code Quali
 - **AlienLife static** `AlienLife.java:14` `modifyFlat(id)`→`modifyFlat(CONDITION_ID)` + `modifyPercent` + `getName()` + `createTooltipAfterDescription:31` `+1/+5%` + `Misc` import.
 - **CoreDescUtil** `src/data/scripts/util/CoreDescUtil.java:1` dedup 5 industries `addAlpha/Beta/Gamma` (~225 lines → 3 delegating calls) via `bash` regex patch.
 - **LunaCache** `src/data/scripts/util/LunaCache.java:1` (`b:`/`i:`/`f:` cache, 2s TTL) + `FoundationsNetwork.java:26` now `LunaCache.getBoolean/Float`.
-- **Purifier pollution** `FundamentalPurifier.java:19` added `POLLUTION_FLAG`/`SETTING_ID_POLLUTION`, `isAnyOtherPolluterActive()` for `recycler`+`catalytic`, `applyPollutionLogic()` + `unapply()` + `addRightAfterDescriptionSection` neutralized.
+- **Metalworks pollution** `MetalWorks.java:19` added `POLLUTION_FLAG`/`SETTING_ID_POLLUTION`, `isAnyOtherPolluterActive()` for `recycler`+`catalytic`, `applyPollutionLogic()` + `unapply()` + `addRightAfterDescriptionSection` neutralized.
 - **Visuals** `data/config/settings.json:9` added `glow` + `foundations_visuals` `glowIntensity 0.35`.
 - **Luna tabs** `LunaSettings.csv:24` `pollution General→System`, `special_items` `+foundations_package`.
 - **Integration stubs** `data/config/exerelinFactionConfig/sector_foundations_Foundations.json:1`, `data/magicBounty_data/foundations_bounty.json:1` (remnant node bounty, colonyValueMult 1.15).
 **Build:** `49792` bytes (22 classes).
 
 ## 7. All - Forge + Events + Active Bounties + Fleet (Batch 7)
-- **Foundations Forge (6th industry)** `src/data/scripts/industries/FoundationsForge.java:1` `size 4+`, `cost 70/120/10`, demands `metals+rare_metals`, supplies `heavy_machinery/supplies`, accepts `matter_converter`/`nanoforges`, pollution + Network. Added `data/campaign/industries.csv:7` `foundations_forge`, `graphics/industries/foundations_forge.png` (cloned catalytic), `data/config/settings.json:14` `foundations_forge` gfx, `data/strings/descriptions.csv:8` `FOUNDATIONS_FORGE` codex. Network now `6` max.
+- **Forge Works (6th industry)** `src/data/scripts/industries/ForgeWorks.java:1` `size 4+`, `cost 70/120/10`, demands `metals+rare_metals`, supplies `heavy_machinery/supplies`, accepts `matter_converter`/`nanoforges`, pollution + Network. Added `data/campaign/industries.csv:7` `foundations_forge`, `graphics/industries/foundations_forge.png` (cloned catalytic), `data/config/settings.json:14` `foundations_forge` gfx, `data/strings/descriptions.csv:8` `FOUNDATIONS_FORGE` codex. Network now `6` max.
 - **Bar Event** `src/data/scripts/campaign/events/FoundationsCacheBarEvent.java:1` extends `BaseBarEvent` + `FoundationsCacheBarEventCreator.java:1` `BaseBarEventCreator` (`8f` weight, market check `hasIndustry Node/Recycler/Purifier`). Prompt sells random `foundations_*` for `40k-100k`. Registered in `SectorFoundationsPlugin.java:50` `BarEventManager.getInstance().addEventCreator` with `hasEventCreator` guard (both `onGameLoad`/`onNewGameAfterEconomyLoad`).
 - **Intel** `src/data/scripts/campaign/intel/FoundationsSupplyIntel.java:1` extends `BaseIntelPlugin` `Foundations Network - market` tags `Foundations/Colony`, lists linked count via `FoundationsNetwork.getCount`.
 - **MagicLib active bounties** `data/magicBounty_data/foundations_bounty.json:1` upgraded stub → 2 bounties: `foundations_bounty_remnant` `apex_Standard` + lumens/fulgent `Alpha 6` `120FP CLOSE theme_remnant` + `foundations_bounty_pirate` `venture_Balanced` `80FP` for `foundations_package`. Valid `magicBounty_data` spec.
@@ -319,7 +347,7 @@ Eleven successive passes covering **Bugs → System → Compatibility/Code Quali
 - `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\campaign\events\FoundationsCacheBarEventCreator.java:1` (new)
 - `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\campaign\intel\FoundationsSupplyIntel.java:1` (new)
 - `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\campaign\FoundationsFleetFactory.java:1` (new)
-- `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\industries\*.java:18` (6 files, incl. FoundationsForge)
+- `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\industries\*.java:18` (6 files, incl. ForgeWorks)
 - `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\items\*.java:18` (5 files)
 - `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\util\CoreDescUtil.java:1` (new)
 - `G:\Fractal Softworks\Starsector\mods\Sector Foundations\src\data\scripts\util\LunaCache.java:1` (new)

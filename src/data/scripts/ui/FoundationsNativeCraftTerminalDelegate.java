@@ -30,6 +30,7 @@ public class FoundationsNativeCraftTerminalDelegate implements CustomDialogDeleg
         // a different vanilla UI calls createCustomDialog before getCustomPanelPlugin.
         if (panel == null) {
             panel = new FoundationsNativeCraftPanel(market, mode);
+            panel.init();
         }
     }
 
@@ -38,6 +39,7 @@ public class FoundationsNativeCraftTerminalDelegate implements CustomDialogDeleg
         // One panel instance, shared with the plugin that drives it.
         if (panel == null) {
             panel = new FoundationsNativeCraftPanel(market, mode);
+            panel.init();
         }
         return new FoundationsNativeCraftPanelPlugin(panel);
     }

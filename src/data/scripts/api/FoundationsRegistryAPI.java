@@ -1,6 +1,7 @@
 package data.scripts.api;
 
 import data.scripts.industries.PowerGen;
+import data.scripts.util.FoundationsLog;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -50,7 +51,9 @@ public class FoundationsRegistryAPI {
         POWER_COST.put(industryId, powerCost);
         NETWORK_MEMBER.put(industryId, isNetworkMember);
         // Also register to old Network sets for backward compat
-        try { data.scripts.campaign.FoundationsNetwork.registerNetworkIndustry(industryId); } catch (Exception ignored) {}
+        try { data.scripts.campaign.FoundationsNetwork.registerNetworkIndustry(industryId); } catch (Exception e) {
+            FoundationsLog.warnOnce("registry.networkRegister", "Failed to register network industry " + industryId + ".", e);
+        }
     }
 
     public static boolean isFoundationsIndustry(String id) {

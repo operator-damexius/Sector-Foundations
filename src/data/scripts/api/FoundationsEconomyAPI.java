@@ -2,6 +2,7 @@ package data.scripts.api;
 
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import data.scripts.campaign.FoundationsNetwork;
+import data.scripts.util.FoundationsLog;
 import data.scripts.util.LunaCache;
 
 /**
@@ -33,7 +34,9 @@ public class FoundationsEconomyAPI {
         try {
             Float val = LunaCache.getFloat(data.scripts.SectorFoundationsPlugin.MOD_ID, "foundations_network_access");
             if (val != null) return val;
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("economy.accessPerExtra", "Failed to read network access setting; using default.", e);
+        }
         return DEFAULT_ACCESS_PER_EXTRA;
     }
 
@@ -41,7 +44,8 @@ public class FoundationsEconomyAPI {
     public static int getLinkedCount(MarketAPI market) {
         try {
             return FoundationsNetwork.getCount(market);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("economy.linkedCount", "Failed to count linked facilities.", e);
             return 0;
         }
     }
@@ -95,9 +99,12 @@ public class FoundationsEconomyAPI {
                 Float s = lunalib.lunaSettings.LunaSettings.getFloat(
                         data.scripts.SectorFoundationsPlugin.MOD_ID, "foundations_subspace_income");
                 if (s != null) base = s;
-            } catch (Exception ignored) {}
+            } catch (Exception e) {
+                FoundationsLog.warnOnce("economy.nodeIncomeSetting", "Failed to read subspace income setting; using default.", e);
+            }
             return base * (market.getSize() / 3f);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("economy.nodeIncome", "Failed to compute subspace node income.", e);
             return 0f;
         }
     }
@@ -111,9 +118,13 @@ public class FoundationsEconomyAPI {
                 if (ind == null) continue;
                 try {
                     total += ind.getUpkeep().getModifiedValue();
-                } catch (Exception ignored) {}
+                } catch (Exception e) {
+                    FoundationsLog.warnOnce("economy.upkeepIndustry", "Failed to read industry upkeep.", e);
+                }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("economy.upkeepTotal", "Failed to total colony upkeep.", e);
+        }
         return total;
     }
 

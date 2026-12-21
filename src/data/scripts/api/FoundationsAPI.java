@@ -3,7 +3,7 @@ package data.scripts.api;
 /**
  * Central API entry point for Sector Foundations.
  * Other mods: guard all calls with isModEnabled("sector_foundations"),
- * and check getVersion() for compatibility (format "1.4.4").
+ * and check getVersion() for compatibility (format "1.4.5").
  *
  * <p>Sub-APIs: {@link FoundationsRegistryAPI}, {@link FoundationsRecipeAPI},
  * {@link FoundationsNetworkAPI}, {@link FoundationsEventAPI}, {@link FoundationsTooltipAPI},
@@ -12,12 +12,12 @@ package data.scripts.api;
 public class FoundationsAPI {
 
     public static final String MOD_ID = "sector_foundations";
-    public static final String VERSION = "1.4.4";
+    public static final String VERSION = "1.4.5";
     public static final int MAJOR = 1;
     public static final int MINOR = 4;
-    public static final int PATCH = 4;
+    public static final int PATCH = 5;
 
-    /** Version string "1.4.4" — compare or parse for compatibility checks. */
+    /** Version string "1.4.5" — compare or parse for compatibility checks. */
     public static String getVersion() { return VERSION; }
 
     /** True if otherVersion is at least major.minor (patch ignored). Format "1.4.x". */

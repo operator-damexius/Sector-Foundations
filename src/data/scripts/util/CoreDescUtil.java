@@ -30,7 +30,9 @@ public class CoreDescUtil {
             } else {
                 ind.getUpkeep().unmodifyMult(UPKEEP_MOD_ID);
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("coreDesc.applyUpkeep", "Failed to apply AI core upkeep modifier.", e);
+        }
     }
 
     /** Call in unapply(): removes the upkeep modifier. */
@@ -38,7 +40,9 @@ public class CoreDescUtil {
         if (ind == null) return;
         try {
             ind.getUpkeep().unmodifyMult(UPKEEP_MOD_ID);
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("coreDesc.unapplyUpkeep", "Failed to remove AI core upkeep modifier.", e);
+        }
     }
 
     private static String iconFor(String aiCoreId, String fallback) {
@@ -54,7 +58,9 @@ public class CoreDescUtil {
                 tooltip.addImageWithText(opad);
                 return;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("coreDesc.icon", "Failed to load AI core icon; falling back to text.", e);
+        }
         tooltip.addPara(text, opad, hl, highlights);
     }
 

@@ -31,7 +31,7 @@ level. The selected level is saved per colony and takes effect only while that
 colony is player-owned and has a functional PowerGen; it resumes if the
 PowerGen becomes functional again.
 
-The boost affects the Recycler, Purifier, Agrodome, Catalytic Reactor, Forge
+The boost affects the Recycler, Metalworks, Agrodome, Catalytic Reactor, Forge Works
 (including its token output), and Subspace Node income. Commodity outputs are
 rounded down to whole units, so a small percentage increase may not change the
 displayed output immediately. Most core and improvement bonuses are applied

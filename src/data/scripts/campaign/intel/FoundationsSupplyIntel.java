@@ -18,6 +18,9 @@ public class FoundationsSupplyIntel extends BaseIntelPlugin {
         this.market = market;
     }
 
+    /** Market this entry belongs to - used to avoid duplicate intel on every load. */
+    public MarketAPI getMarket() { return market; }
+
     @Override
     protected String getName() { return "Foundations Network - " + market.getName(); }
 

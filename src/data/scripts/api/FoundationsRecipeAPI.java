@@ -22,9 +22,32 @@ public class FoundationsRecipeAPI {
         if (recipe != null) CUSTOM_RECIPES.add(recipe);
     }
 
-    /** Get all recipes (built-in + added via API) */
+    /** Luna toggle that gates a built-in recipe, or null when the recipe cannot be disabled. */
+    private static String toggleKey(String itemId) {
+        if ("foundations_biospores".equals(itemId)) return "foundations_enable_crafting";
+        if ("foundations_plasma_core".equals(itemId)) return "foundations_enable_crafting_plasma";
+        if ("foundations_quantum_router".equals(itemId)) return "foundations_enable_crafting_router";
+        if ("foundations_matter_converter".equals(itemId)) return "foundations_enable_crafting_converter";
+        if ("foundations_genesis_core".equals(itemId)) return "foundations_enable_crafting_genesis";
+        if ("foundations_bastion_core".equals(itemId)) return "foundations_enable_crafting_bastion";
+        if ("foundations_forge_matrix".equals(itemId)) return "foundations_enable_crafting_forge_matrix";
+        if ("foundations_overload_core".equals(itemId)) return "foundations_enable_crafting_overload";
+        return null;
+    }
+
+    private static boolean isEnabled(String itemId) {
+        String key = toggleKey(itemId);
+        if (key == null) return true;
+        Boolean v = data.scripts.util.LunaCache.getBoolean(data.scripts.SectorFoundationsPlugin.MOD_ID, key);
+        return v == null || v;
+    }
+
+    /** Get all recipes (built-in, minus any disabled in LunaLib, + added via API) */
     public static List<FoundationsRecipe> getRecipes() {
-        java.util.List<FoundationsRecipe> out = new ArrayList<>(BUILTIN_RECIPES);
+        java.util.List<FoundationsRecipe> out = new ArrayList<>();
+        for (FoundationsRecipe r : BUILTIN_RECIPES) {
+            if (r != null && isEnabled(r.itemId)) out.add(r);
+        }
         out.addAll(CUSTOM_RECIPES);
         return out;
     }

@@ -56,7 +56,7 @@ public class FoundationsTooltipAPI {
             int supply = PowerGen.getTotalEnergySupply(market);
             int demand = PowerGen.getTotalEnergyDemand(market);
             float ratio = PowerGen.getEnergyRatio(market);
-            String pct = (int) Math.round(ratio * 100f) + "%";
+            String pct = Math.round(ratio * 100f) + "%";
             tooltip.addPara("Energy grid: %s supplied / %s demanded by Foundations industry.", 10f, HL, "" + supply, "" + demand);
             int diff = supply - demand;
             String diffText = diff > 0 ? "+" + diff + " surplus" : diff < 0 ? "" + diff + " deficit" : "balanced";

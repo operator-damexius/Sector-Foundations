@@ -18,8 +18,10 @@ import com.fs.starfarer.api.loading.Description;
 import com.fs.starfarer.api.ui.Fonts;
 import com.fs.starfarer.api.ui.LabelAPI;
 import com.fs.starfarer.api.ui.PositionAPI;
+import org.lwjgl.input.Keyboard;
 
 import data.scripts.api.FoundationsRecipe;
+import data.scripts.util.FoundationsLog;
 
 import wfg.native_ui.internal.ui.core.UIContainer;
 import wfg.native_ui.ui.component.InteractionComp;
@@ -29,6 +31,7 @@ import wfg.native_ui.ui.container.ScrollPanel;
 import wfg.native_ui.ui.core.UIBuildableAPI;
 import wfg.native_ui.ui.core.UIElementFlags.HasInteraction;
 import wfg.native_ui.ui.core.UIElementFlags.HasTooltip;
+import wfg.native_ui.ui.functional.ShortcutHandler;
 import wfg.native_ui.ui.table.ListTable;
 import wfg.native_ui.ui.table.WidgetAPI;
 import wfg.native_ui.ui.visual.AbstractSpriteElement.SpriteElement;
@@ -36,7 +39,7 @@ import wfg.native_ui.ui.widget.Button;
 import wfg.native_ui.util.RenderUtils;
 
 /**
- * NativeUI fabrication terminal for the Foundations Forge.
+ * NativeUI fabrication terminal for the Forge Works.
  *
  * <p>Two-column instrument layout: a compact catalogue on the left and a
  * specimen dossier on the right. Item name, icon and provenance are read from
@@ -90,6 +93,9 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
         this.market = market;
         this.mode = mode == null ? Mode.TECH : mode;
         this.recs = loadRecipes();
+    }
+
+    public void init() {
         buildUI();
     }
 
@@ -112,28 +118,82 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
                 if (r == null) continue;
                 if (r.condition != null) {
                     boolean ok = false;
-                    try { ok = r.condition.test(market); } catch (Exception ignored) {}
+                    try { ok = r.condition.test(market); } catch (Exception e) {
+                        FoundationsLog.warnOnce("craftPanel.recipeCondition", "Recipe condition threw for " + r.itemId + "; treating as unavailable.", e);
+                    }
                     if (!ok) continue;
                 }
                 out.add(r);
             }
         } else {
-            out.add(new DomainRecipe("pristine_nanoforge", "Pristine Nanoforge"));
-            out.add(new DomainRecipe("corrupted_nanoforge", "Corrupted Nanoforge"));
-            out.add(new DomainRecipe("synchrotron", "Synchrotron Core"));
-            out.add(new DomainRecipe("fullerene_spool", "Fullerene Spool"));
-            out.add(new DomainRecipe("dealmaker_holosuite", "Dealmaker Holosuite"));
-            out.add(new DomainRecipe("cryoarithmetic_engine", "Cryoarithmetic Engine"));
-            out.add(new DomainRecipe("coronal_portal", "Coronal Hypershunt Tap"));
-            out.add(new DomainRecipe("orbital_fusion_lamp", "Orbital Fusion Lamp"));
-            out.add(new DomainRecipe("mantle_bore", "Autonomous Mantle Bore"));
-            out.add(new DomainRecipe("catalytic_core", "Catalytic Core"));
-            out.add(new DomainRecipe("soil_nanites", "Soil Nanites"));
-            out.add(new DomainRecipe("biofactory_embryo", "Biofactory Embryo"));
-            out.add(new DomainRecipe("plasma_dynamo", "Plasma Dynamo"));
-            out.add(new DomainRecipe("drone_replicator", "Combat Drone Replicator"));
+            Boolean domainEnabled = data.scripts.util.LunaCache.getBoolean(
+                    data.scripts.SectorFoundationsPlugin.MOD_ID, "foundations_domain_enable");
+            if (domainEnabled != null && !domainEnabled) return out;
+            // Domain Foundry: same Luna-tunable material costs as the industry dialog,
+            // so replicating a Domain artifact is never free.
+            out.add(new DomainRecipe("pristine_nanoforge", "Pristine Nanoforge",
+                    "metals", lunaInt("foundations_domain_pristine_metals", 1000),
+                    "heavy_machinery", lunaInt("foundations_domain_pristine_machinery", 200),
+                    "rare_metals", lunaInt("foundations_domain_pristine_rare", 50)));
+            out.add(new DomainRecipe("corrupted_nanoforge", "Corrupted Nanoforge",
+                    "metals", lunaInt("foundations_domain_corrupted_metals", 600),
+                    "heavy_machinery", lunaInt("foundations_domain_corrupted_machinery", 100),
+                    null, 0));
+            out.add(new DomainRecipe("synchrotron", "Synchrotron Core",
+                    "metals", lunaInt("foundations_domain_synchrotron_metals", 800),
+                    "heavy_machinery", lunaInt("foundations_domain_synchrotron_machinery", 150),
+                    "rare_metals", lunaInt("foundations_domain_synchrotron_rare", 30)));
+            out.add(new DomainRecipe("fullerene_spool", "Fullerene Spool",
+                    "metals", lunaInt("foundations_domain_fullerene_metals", 400),
+                    "volatiles", lunaInt("foundations_domain_fullerene_volatiles", 80),
+                    null, 0));
+            out.add(new DomainRecipe("dealmaker_holosuite", "Dealmaker Holosuite",
+                    "metals", lunaInt("foundations_domain_dealmaker_metals", 500),
+                    "rare_metals", lunaInt("foundations_domain_dealmaker_rare", 40),
+                    null, 0));
+            out.add(new DomainRecipe("cryoarithmetic_engine", "Cryoarithmetic Engine",
+                    "metals", lunaInt("foundations_domain_cryo_metals", 600),
+                    "rare_metals", lunaInt("foundations_domain_cryo_rare", 60),
+                    null, 0));
+            out.add(new DomainRecipe("coronal_portal", "Coronal Hypershunt Tap",
+                    "metals", lunaInt("foundations_domain_coronal_metals", 1200),
+                    "rare_metals", lunaInt("foundations_domain_coronal_rare", 100),
+                    null, 0));
+            out.add(new DomainRecipe("orbital_fusion_lamp", "Orbital Fusion Lamp",
+                    "metals", lunaInt("foundations_domain_fusion_lamp_metals", 700),
+                    "rare_metals", lunaInt("foundations_domain_fusion_lamp_rare", 40),
+                    null, 0));
+            out.add(new DomainRecipe("mantle_bore", "Autonomous Mantle Bore",
+                    "metals", lunaInt("foundations_domain_mantle_bore_metals", 500),
+                    "heavy_machinery", lunaInt("foundations_domain_mantle_bore_machinery", 120),
+                    null, 0));
+            out.add(new DomainRecipe("catalytic_core", "Catalytic Core",
+                    "metals", lunaInt("foundations_domain_catalytic_core_metals", 600),
+                    "rare_metals", lunaInt("foundations_domain_catalytic_core_rare", 35),
+                    null, 0));
+            out.add(new DomainRecipe("soil_nanites", "Soil Nanites",
+                    "metals", lunaInt("foundations_domain_soil_nanites_metals", 400),
+                    "organics", lunaInt("foundations_domain_soil_nanites_volatiles", 80),
+                    null, 0));
+            out.add(new DomainRecipe("biofactory_embryo", "Biofactory Embryo",
+                    "metals", lunaInt("foundations_domain_biofactory_metals", 600),
+                    "rare_metals", lunaInt("foundations_domain_biofactory_rare", 50),
+                    null, 0));
+            out.add(new DomainRecipe("plasma_dynamo", "Plasma Dynamo",
+                    "metals", lunaInt("foundations_domain_plasma_dynamo_metals", 500),
+                    "volatiles", lunaInt("foundations_domain_plasma_dynamo_volatiles", 100),
+                    null, 0));
+            out.add(new DomainRecipe("drone_replicator", "Combat Drone Replicator",
+                    "metals", lunaInt("foundations_domain_drone_replicator_metals", 400),
+                    "heavy_machinery", lunaInt("foundations_domain_drone_replicator_machinery", 80),
+                    null, 0));
         }
         return out;
+    }
+
+    private int lunaInt(String id, int def) {
+        Integer v = data.scripts.util.LunaCache.getInt(data.scripts.SectorFoundationsPlugin.MOD_ID, id);
+        return v != null ? v : def;
     }
 
     @Override
@@ -224,7 +284,9 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
         try {
             CommoditySpecAPI spec = Global.getSettings().getCommoditySpec(id);
             if (spec != null && spec.getName() != null) return spec.getName();
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("craftPanel.specName", "Failed to read commodity spec name.", e);
+        }
         return id;
     }
 
@@ -233,7 +295,9 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
         try {
             Description d = Global.getSettings().getDescription(itemId, Description.Type.RESOURCE);
             if (d != null && d.hasText1()) return d.getText1();
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("craftPanel.description", "Failed to read item description.", e);
+        }
         return null;
     }
 
@@ -255,7 +319,9 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
         List<Requirement> out = new ArrayList<>();
         if (r == null) return out;
         CargoAPI cargo = null;
-        try { cargo = Global.getSector().getPlayerFleet().getCargo(); } catch (Exception ignored) {}
+        try { cargo = Global.getSector().getPlayerFleet().getCargo(); } catch (Exception e) {
+            FoundationsLog.warnOnce("craftPanel.cargo", "Failed to read player cargo for requirements.", e);
+        }
         int a = cargo == null ? 0 : (int) cargo.getCommodityQuantity(r.com1);
         int b = cargo == null ? 0 : (int) cargo.getCommodityQuantity(r.com2);
         int c = cargo == null ? 0 : (int) cargo.getCommodityQuantity(r.com3);
@@ -269,7 +335,9 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
         if (r == null) return "No entry selected.";
         if (r.condition != null) {
             boolean ok = false;
-            try { ok = r.condition.test(market); } catch (Exception ignored) {}
+            try { ok = r.condition.test(market); } catch (Exception e) {
+                FoundationsLog.warnOnce("craftPanel.recipeCondition", "Recipe condition threw for " + r.itemId + "; treating as unavailable.", e);
+            }
             if (!ok) return "Not available on this colony.";
         }
         for (Requirement req : requirements(r)) {
@@ -309,8 +377,9 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
     }
 
     public static final class DomainRecipe extends FoundationsRecipe {
-        public DomainRecipe(String itemId, String name) {
-            super(itemId, name, null, 0, null, 0);
+        public DomainRecipe(String itemId, String name, String c1, int a1, String c2, int a2, String c3, int a3) {
+            super(itemId, name, c1, a1, c2, a2, c3, a3);
+            this.tech = "Domain";
         }
     }
 
@@ -454,6 +523,15 @@ public class FoundationsNativeCraftPanel extends UIContainer implements UIBuilda
                     Fonts.ORBITRON_12, btn -> doCraft((FoundationsRecipe) btn.getCustomData()));
             fab.setCustomData(r);
             fab.setEnabled(canCraft(r));
+            fab.setShortcutAndAppendToText(Keyboard.KEY_A);
+            ShortcutHandler<Button> shortcut = fab.getInteraction().onShortcutPressed;
+            fab.getInteraction().onShortcutPressed = (button, event) -> {
+                if (event != null && event.isRepeat()) {
+                    event.consume();
+                    return;
+                }
+                shortcut.run(button, event);
+            };
             fab.setShowTooltipWhileInactive(true);
             fab.tooltip.width = 340f;
             fab.tooltip.builder = (tp, expanded) -> {

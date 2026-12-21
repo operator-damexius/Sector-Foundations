@@ -11,6 +11,7 @@ import data.scripts.SectorFoundationsPlugin;
 import data.scripts.api.FoundationsListAPI;
 import data.scripts.api.FoundationsRecipe;
 import data.scripts.api.FoundationsRecipeAPI;
+import data.scripts.util.FoundationsLog;
 import data.scripts.util.LunaCache;
 
 public class FoundationsTechDialog implements com.fs.starfarer.api.campaign.InteractionDialogPlugin {
@@ -23,7 +24,9 @@ public class FoundationsTechDialog implements com.fs.starfarer.api.campaign.Inte
 
     // API: use FoundationsRecipe - reload from Luna each dialog open so slider changes apply without restart
     private java.util.List<FoundationsRecipe> getCosts() {
-        try { FoundationsRecipeAPI.reloadFromLuna(); } catch (Exception ignored) {}
+        try { FoundationsRecipeAPI.reloadFromLuna(); } catch (Exception e) {
+            FoundationsLog.warnOnce("techDialog.reloadRecipes", "Failed to reload recipes from Luna settings.", e);
+        }
         return FoundationsRecipeAPI.getRecipes();
     }
     private static class Cost extends FoundationsRecipe {
@@ -44,12 +47,12 @@ public class FoundationsTechDialog implements com.fs.starfarer.api.campaign.Inte
         this.text = dialog.getTextPanel();
         this.options = dialog.getOptionPanel();
         text.addPara("Foundations Tech Foundry", Misc.getHighlightColor());
-        text.addPara("Synthesize advanced Remnant artifacts and core components. Requires an operational Foundations Forge assembly line on a player-owned colony.");
+        text.addPara("Synthesize advanced Remnant artifacts and core components. Requires an operational Forge Works assembly line on a player-owned colony.");
         text.setFontSmallInsignia();
         java.awt.Color remnantBlue = new java.awt.Color(40, 110, 180);
         text.addPara("Manufacturer: Foundations Remnant", remnantBlue);
         if (!hasFunctionalForge()) {
-            text.addPara("Warning: No operational Foundations Forge detected on player colonies. Fabrication protocols locked.", Misc.getNegativeHighlightColor());
+            text.addPara("Warning: No operational Forge Works detected on player colonies. Fabrication protocols locked.", Misc.getNegativeHighlightColor());
         } else {
             text.addPara("Status: Industrial assembly network online. Fleet cargo logistics verified.", Misc.getPositiveHighlightColor());
         }
@@ -108,8 +111,10 @@ public class FoundationsTechDialog implements com.fs.starfarer.api.campaign.Inte
                 float remain = c.days - (now - last);
                 if (remain > 0) s += "\nCooldown: "+String.format("%.1f", remain)+" days remaining";
             }
-        } catch (Exception ignored) {}
-        s += "\nFacility Requirement: Foundations Forge";
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("techDialog.cooldownTooltip", "Failed to read craft cooldown for tooltip.", e);
+        }
+        s += "\nFacility Requirement: Forge Works";
         return s;
     }
     private float getItemQty(CargoAPI cargo, String id) {
@@ -132,7 +137,9 @@ public class FoundationsTechDialog implements com.fs.starfarer.api.campaign.Inte
                 float elapsed = now - last;
                 if (elapsed < c.days) return false;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("techDialog.cooldownCheck", "Failed to read craft cooldown.", e);
+        }
         if (c.amt1 > 0 && getItemQty(cargo, c.com1) < c.amt1) return false;
         if (c.amt2 > 0 && getItemQty(cargo, c.com2) < c.amt2) return false;
         if (c.com3 != null && c.amt3 > 0 && getItemQty(cargo, c.com3) < c.amt3) return false;
@@ -150,7 +157,7 @@ public class FoundationsTechDialog implements com.fs.starfarer.api.campaign.Inte
         if (Global.getSector() == null || Global.getSector().getPlayerFleet() == null || Global.getSector().getPlayerFleet().getCargo() == null) return;
         CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
         if (!hasFunctionalForge()) {
-            text.addPara("Fabrication halted: Requires an operational Foundations Forge on a player colony.", Misc.getNegativeHighlightColor());
+            text.addPara("Fabrication halted: Requires an operational Forge Works on a player colony.", Misc.getNegativeHighlightColor());
             return;
         }
         if (!canCraft(c, cargo)) {
@@ -163,14 +170,18 @@ public class FoundationsTechDialog implements com.fs.starfarer.api.campaign.Inte
         // Intel for duration tracking
         try {
             if (c.days > 0) Global.getSector().getIntelManager().addIntel(new data.scripts.campaign.intel.FoundationsCraftIntel(c.itemId, c.name, c.days));
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("techDialog.craftIntel", "Failed to add craft intel entry.", e);
+        }
         // If instant (days 0) give immediately, else delayed via cooldown already set
         if (c.days <= 0) cargo.addSpecial(new com.fs.starfarer.api.campaign.SpecialItemData(c.itemId, null), 1);
         else {
             // Delayed grant not auto - player gets intel, item granted on cooldown end via advance check would need tick; for now grant immediately but intel shows fabrication time
             cargo.addSpecial(new com.fs.starfarer.api.campaign.SpecialItemData(c.itemId, null), 1);
         }
-        try { Global.getSector().getMemoryWithoutUpdate().set("$foundations_last_"+c.itemId, Global.getSector().getClock().getElapsedDaysSince(0)); } catch (Exception ignored) {}
+        try { Global.getSector().getMemoryWithoutUpdate().set("$foundations_last_"+c.itemId, Global.getSector().getClock().getElapsedDaysSince(0)); } catch (Exception e) {
+            FoundationsLog.warnOnce("techDialog.cooldownWrite", "Failed to record craft cooldown.", e);
+        }
         text.addPara("Successfully synthesized 1x " + c.name + ".", Misc.getPositiveHighlightColor());
         if (Global.getSector().getCampaignUI() != null) {
             Global.getSector().getCampaignUI().addMessage("Fabricated artifact: " + c.name, Misc.getPositiveHighlightColor());

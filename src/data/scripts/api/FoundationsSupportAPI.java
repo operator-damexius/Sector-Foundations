@@ -2,6 +2,7 @@ package data.scripts.api;
 
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import data.scripts.SectorFoundationsPlugin;
+import data.scripts.util.FoundationsLog;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -42,7 +43,9 @@ public class FoundationsSupportAPI {
             Double v = lunalib.lunaSettings.LunaSettings.getDouble(
                     SectorFoundationsPlugin.MOD_ID, "foundations_bastion_ground_mult");
             if (v != null) return Math.max(1f, v.floatValue());
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("support.bastionGroundMult", "Failed to read Bastion ground mult setting; using default.", e);
+        }
         return 5f;
     }
 
@@ -52,7 +55,9 @@ public class FoundationsSupportAPI {
             Double v = lunalib.lunaSettings.LunaSettings.getDouble(
                     SectorFoundationsPlugin.MOD_ID, "foundations_bastion_fleet_mult");
             if (v != null) return Math.max(1f, v.floatValue());
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("support.bastionFleetMult", "Failed to read Bastion fleet mult setting; using default.", e);
+        }
         return 5f;
     }
 
@@ -76,7 +81,9 @@ public class FoundationsSupportAPI {
                 if ("foundations_bastion".equals(ind.getId())) m = getBastionGroundMult();
                 if (m != null) mult *= m;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("support.groundDefense", "Failed to compute ground defense mult.", e);
+        }
         return mult;
     }
 
@@ -91,7 +98,9 @@ public class FoundationsSupportAPI {
                 if ("foundations_bastion".equals(ind.getId())) m = getBastionFleetMult();
                 if (m != null) mult *= m;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("support.fleetSupport", "Failed to compute fleet support mult.", e);
+        }
         return mult;
     }
 
@@ -104,7 +113,9 @@ public class FoundationsSupportAPI {
                 if (ind == null || !ind.isFunctional()) continue;
                 if (GROUND_DEF.containsKey(ind.getId())) out.add(ind.getId());
             }
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("support.contributors", "Failed to list support contributors.", e);
+        }
         return out;
     }
 
@@ -113,7 +124,8 @@ public class FoundationsSupportAPI {
         if (market == null) return false;
         try {
             return market.getMemoryWithoutUpdate().getBoolean("$foundations_chameleon_active");
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("support.chameleonActive", "Failed to check chameleon field state.", e);
             return false;
         }
     }
@@ -126,7 +138,8 @@ public class FoundationsSupportAPI {
             if (b == null || b.getSpecialItem() == null) return false;
             String sid = b.getSpecialItem().getId();
             return "drone_replicator".equals(sid) || "foundations_bastion_core".equals(sid);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            FoundationsLog.warnOnce("support.bastionCoreInstalled", "Failed to check Bastion core installation.", e);
             return false;
         }
     }

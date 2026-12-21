@@ -1,0 +1,362 @@
+{
+  "bounds": [
+    -124,
+    4.5,
+    -119.5,
+    25.5,
+    -106.5,
+    42.5,
+    -121.5,
+    73,
+    -93.5,
+    79.5,
+    -56,
+    103.5,
+    -87.5,
+    130,
+    -71,
+    141.5,
+    11.5,
+    135,
+    59.5,
+    116,
+    96.5,
+    80,
+    74,
+    73,
+    138.5,
+    31,
+    81,
+    19,
+    81,
+    -19,
+    138.5,
+    -31,
+    74,
+    -73,
+    96.5,
+    -80,
+    59.5,
+    -116,
+    11.5,
+    -135,
+    -71,
+    -141.5,
+    -87.5,
+    -130,
+    -56,
+    -103.5,
+    -93.5,
+    -79.5,
+    -121.5,
+    -73,
+    -106.5,
+    -42.5,
+    -119.5,
+    -25.5,
+    -124,
+    -4.5
+  ],
+  "builtInMods": [
+    "foundations_hybrid_rangefinder"
+  ],
+  "builtInWings": [],
+  "center": [
+    150,
+    151.5
+  ],
+  "collisionRadius": 192.5,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 15,
+      "length": 85,
+      "location": [
+        -122.5,
+        -12
+      ],
+      "style": "MIDLINE",
+      "width": 15
+    },
+    {
+      "angle": -180,
+      "contrailSize": 15,
+      "length": 85,
+      "location": [
+        -122.5,
+        12
+      ],
+      "style": "MIDLINE",
+      "width": 15
+    },
+    {
+      "angle": 180,
+      "contrailSize": 16,
+      "length": 119,
+      "location": [
+        -127.5,
+        -26
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": -180,
+      "contrailSize": 16,
+      "length": 119,
+      "location": [
+        -127.5,
+        26
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 23,
+      "length": 143.5,
+      "location": [
+        -124.5,
+        -43.5
+      ],
+      "style": "MIDLINE",
+      "width": 23
+    },
+    {
+      "angle": -180,
+      "contrailSize": 23,
+      "length": 143.5,
+      "location": [
+        -124.5,
+        43.5
+      ],
+      "style": "MIDLINE",
+      "width": 23
+    }
+  ],
+  "height": 308,
+  "hullId": "foundations_herald",
+  "hullName": "Herald",
+  "hullSize": "CAPITAL_SHIP",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 200.5,
+  "spriteName": "graphics/ships/foundations_herald.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 100,
+      "id": "WS0001",
+      "locations": [
+        38.5,
+        -56
+      ],
+      "mount": "TURRET",
+      "size": "LARGE",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 100,
+      "id": "WS0002",
+      "locations": [
+        38.5,
+        56
+      ],
+      "mount": "TURRET",
+      "size": "LARGE",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 100,
+      "id": "WS0003",
+      "locations": [
+        73,
+        -60
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 100,
+      "id": "WS0004",
+      "locations": [
+        73,
+        60
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 90,
+      "id": "WS0005",
+      "locations": [
+        32.5,
+        -91
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 90,
+      "id": "WS0006",
+      "locations": [
+        32.5,
+        91
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -45,
+      "arc": 275,
+      "id": "WS0007",
+      "locations": [
+        10,
+        -107
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 45,
+      "arc": 275,
+      "id": "WS0008",
+      "locations": [
+        10,
+        107
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -45,
+      "arc": 0,
+      "id": "WS0009",
+      "locations": [
+        -10.5,
+        -118
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 45,
+      "arc": 0,
+      "id": "WS0010",
+      "locations": [
+        -10.5,
+        118
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": -45,
+      "arc": 0,
+      "id": "WS0011",
+      "locations": [
+        -30,
+        -121.5
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 45,
+      "arc": 0,
+      "id": "WS0012",
+      "locations": [
+        -30,
+        121.5
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": -92.5,
+      "arc": 120,
+      "id": "WS0013",
+      "locations": [
+        -60.5,
+        -130
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 92.5,
+      "arc": 120,
+      "id": "WS0014",
+      "locations": [
+        -60.5,
+        130
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -150,
+      "arc": 120,
+      "id": "WS0015",
+      "locations": [
+        -46.5,
+        -14
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 150,
+      "arc": 120,
+      "id": "WS0016",
+      "locations": [
+        -46.5,
+        14
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 360,
+      "id": "LB 1",
+      "locations": [
+        -35,
+        -95.5,
+        -35.5,
+        95.5,
+        53.5,
+        -96,
+        53.5,
+        96.5
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    }
+  ],
+  "width": 300
+}

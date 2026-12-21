@@ -15,11 +15,11 @@ import data.scripts.util.CoreDescUtil;
 import java.awt.Color;
 import lunalib.lunaSettings.LunaSettings;
 
-public class FundamentalPurifier extends BaseIndustry {
+public class MetalWorks extends BaseIndustry {
 
     public static final String MOD_ID = SectorFoundationsPlugin.MOD_ID;
-    public static final String SETTING_ID_PURIFIER_METALS = "foundations_purifier_metals";
-    public static final String SETTING_ID_PURIFIER_RARE = "foundations_purifier_rare";
+    public static final String SETTING_ID_METALWORKS_METALS = "foundations_purifier_metals";
+    public static final String SETTING_ID_METALWORKS_RARE = "foundations_purifier_rare";
     public static final String SETTING_ID_POLLUTION = "foundations_pollution";
 
     @Override
@@ -39,10 +39,10 @@ public class FundamentalPurifier extends BaseIndustry {
         int baseRareBonus = -1;
 
         if (Global.getSettings().getModManager().isModEnabled("lunalib")) {
-            Integer mSetting = LunaSettings.getInt(MOD_ID, SETTING_ID_PURIFIER_METALS);
+            Integer mSetting = LunaSettings.getInt(MOD_ID, SETTING_ID_METALWORKS_METALS);
             if (mSetting != null) baseMetalsBonus = mSetting;
 
-            Integer rSetting = LunaSettings.getInt(MOD_ID, SETTING_ID_PURIFIER_RARE);
+            Integer rSetting = LunaSettings.getInt(MOD_ID, SETTING_ID_METALWORKS_RARE);
             if (rSetting != null) baseRareBonus = rSetting;
         }
 

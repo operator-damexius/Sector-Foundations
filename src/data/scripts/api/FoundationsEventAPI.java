@@ -1,6 +1,7 @@
 package data.scripts.api;
 
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import data.scripts.util.FoundationsLog;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,10 +63,14 @@ public class FoundationsEventAPI {
         int count = 0;
         try {
             count = data.scripts.campaign.FoundationsNetwork.getCount(market);
-        } catch (Exception ignored) {}
+        } catch (Exception ex) {
+            FoundationsLog.warnOnce("event.count", "Failed to count network facilities for event.", ex);
+        }
         Event e = new Event(type, market, count, 0, 0);
         for (Listener l : new ArrayList<>(LISTENERS)) {
-            try { l.onEvent(e); } catch (Exception ignored) {}
+            try { l.onEvent(e); } catch (Exception ex) {
+                FoundationsLog.warn("Foundations event listener threw an exception.", ex);
+            }
         }
     }
 

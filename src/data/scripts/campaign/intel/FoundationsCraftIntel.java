@@ -39,7 +39,7 @@ public class FoundationsCraftIntel extends BaseIntelPlugin {
         else info.addPara("Cooldown complete - ready to craft again", 3f, Misc.getPositiveHighlightColor());
     }
     @Override public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
-        info.addPara("Foundations Forge synthesized %s for Foundations Token. Re-craft cooldown: %s days.", 10f, Misc.getHighlightColor(), itemName, ""+days);
+        info.addPara("Forge Works synthesized %s for Foundations Token. Re-craft cooldown: %s days.", 10f, Misc.getHighlightColor(), itemName, ""+days);
         float now = Global.getSector().getClock().getElapsedDaysSince(0);
         float remain = Math.max(0, endDay - now);
         if (remain > 0.1f) info.addPara("Time remaining: %.1f days. Token minted daily via Forge (5/day base + size/2).", 10f, Misc.getGrayColor());

@@ -5,9 +5,9 @@ foundations_enable_alien_life,Enable Alien Life,Boolean,true,,Agrodome can seed 
 foundations_network_enabled,Enable Network Bonus,Boolean,true,,2+ Foundations industries grant +access & income.,,,General
 foundations_header_balance_agrodome,Agrodome Balance,Header,Agrodome Balance,,,,,Balance
 foundations_agro_bonus,Agrodome Food Bonus,Int,1,,Extra food per Agrodome.,0,10,Balance
-foundations_header_balance_purifier,Purifier Balance,Header,Purifier Balance,,,,,Balance
-foundations_purifier_metals,Purifier Metals Bonus,Int,1,,Extra metals per Purifier.,-5,10,Balance
-foundations_purifier_rare,Purifier Rare Metals Mod,Int,-1,,Rare metal modifier per Purifier.,-5,10,Balance
+foundations_header_balance_purifier,Metalworks Balance,Header,Metalworks Balance,,,,,Balance
+foundations_purifier_metals,Metalworks Metals Bonus,Int,1,,Extra metals per Metalworks.,-5,10,Balance
+foundations_purifier_rare,Metalworks Rare Metals Mod,Int,-1,,Rare metal modifier per Metalworks.,-5,10,Balance
 foundations_header_balance_subspace,Subspace Node Balance,Header,Subspace Node Balance,,,,,Balance
 foundations_subspace_income,Subspace Income,Double,20000,,Flat credits per Subspace Node.,0.0,100000.0,Balance
 foundations_subspace_max,Subspace Income Cap,Double,35000,,Max scaled income per Node (pre-AI).,5000.0,100000.0,Balance
@@ -25,6 +25,9 @@ foundations_enable_crafting_plasma,Enable Plasma Core Crafting,Boolean,true,,All
 foundations_enable_crafting_router,Enable Quantum Router Crafting,Boolean,true,,Allow crafting Quantum Entanglement Router via Forge foundry.,,,Foundations Crafting
 foundations_enable_crafting_converter,Enable Matter Converter Crafting,Boolean,true,,Allow crafting Matter-Energy Converter via Forge foundry.,,,Foundations Crafting
 foundations_enable_crafting_genesis,Enable Genesis Core Crafting,Boolean,true,,Allow crafting Genesis Core via Forge foundry.,,,Foundations Crafting
+foundations_enable_crafting_bastion,Enable Bastion Core Crafting,Boolean,true,,Allow crafting Bastion Core via Forge foundry.,,,Foundations Crafting
+foundations_enable_crafting_forge_matrix,Enable Forge Matrix Crafting,Boolean,true,,Allow crafting Forge Matrix via Forge foundry.,,,Foundations Crafting
+foundations_enable_crafting_overload,Enable Overload Core Crafting,Boolean,true,,Allow crafting Overload Core via Forge foundry.,,,Foundations Crafting
 foundations_header_craft_costs,Foundations Crafting Costs,Header,Foundations Crafting Costs,,,,,Foundations Crafting
 foundations_biospores_org_cost,Biospores: Organics,Int,500,,Organics cost to craft Biospores.,0,10000,Foundations Crafting
 foundations_biospores_mach_cost,Biospores: Machinery,Int,50,,Heavy Machinery cost to craft Biospores.,0,10000,Foundations Crafting
@@ -82,4 +85,3 @@ foundations_token_days_bastion, Bastion Core Days,Int,10,,Days to fabricate Bast
 foundations_token_days_forge_matrix, Forge Matrix Days,Int,12,,Days to fabricate Forge Matrix.,0,30,Foundations Tokens
 foundations_token_days_overload, Overload Core Days,Int,3,,Days to fabricate Overload Core.,0,30,Foundations Tokens
 foundations_header_system_general,System Settings,Header,System Settings,,,,,System
-foundations_restock_days,Restock Interval (Days),Double,15,,Subspace Node inventory refresh interval.,1.0,365.0,System

@@ -12,7 +12,7 @@ import java.util.Set;
 public class ForgeMatrixItemEffect extends BaseInstallableItemEffect {
     public ForgeMatrixItemEffect(String id) { super(id); }
     @Override public void apply(Industry industry) {
-        // Effect handled in FoundationsForge.apply() - +3 prod
+        // Effect handled in ForgeWorks.apply() - +3 prod
     }
     @Override public void unapply(Industry industry) {}
     @Override public void addItemDescription(Industry industry, TooltipMakerAPI text, SpecialItemData data, InstallableItemDescriptionMode mode) {

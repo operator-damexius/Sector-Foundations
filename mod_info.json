@@ -2,8 +2,8 @@
     "id": "sector_foundations",
     "name": "Sector Foundations",
     "author": "Damexius",
-    "version": "1.4.4",
-    "description": "Adds 8 industries incl. Foundations Bastion orbital fortress (16 modules, omni shield, 5x chameleon field) and PowerGen energy grid. Storm frigate with Quantum Power hullmod. Clean Luna 4 tabs.",
+    "version": "1.4.5",
+    "description": "Adds 8 industries incl. Foundations Bastion orbital fortress (16 modules, omni shield, 5x chameleon field) and PowerGen energy grid. Storm frigate and Herald battlecarrier with Quantum Power and Resonance Cascade. Clean Luna 4 tabs.",
     "gameVersion": "0.98a",
     "utility": false,
     "modPlugin": "data.scripts.SectorFoundationsPlugin",
@@ -16,12 +16,16 @@
         {
             "id": "wfg_native_ui",
             "name": "NativeUI"
+        },
+        {
+            "id": "shaderLib",
+            "name": "GraphicsLib"
         }
     ],
     "versionChecker": true,
     "modVersion": {
         "major": 1,
         "minor": 4,
-        "patch": 4
+        "patch": 5
     }
 }

@@ -13,7 +13,7 @@ import data.scripts.api.FoundationsListAPI;
 import data.scripts.util.LunaCache;
 import java.awt.Color;
 
-public class FoundationsForgeDomainDialog implements com.fs.starfarer.api.campaign.InteractionDialogPlugin {
+public class ForgeWorksDomainDialog implements com.fs.starfarer.api.campaign.InteractionDialogPlugin {
 
     private InteractionDialogAPI dialog;
     private TextPanelAPI text;
@@ -58,7 +58,7 @@ public class FoundationsForgeDomainDialog implements com.fs.starfarer.api.campai
 
         text.addPara("Domain Foundry", Misc.getHighlightColor());
         text.addPara("Fabricate standard Domain colony artifacts using stockpiled fleet commodities.", Misc.getGrayColor());
-        text.addPara("Requires an operational Foundations Forge on the current market.", Misc.getGrayColor());
+        text.addPara("Requires an operational Forge Works on the current market.", Misc.getGrayColor());
         if (market != null) {
             text.setFontSmallInsignia();
             text.addPara("Current Market: " + market.getName(), Misc.getHighlightColor());
@@ -151,7 +151,7 @@ public class FoundationsForgeDomainDialog implements com.fs.starfarer.api.campai
                 if (market != null) {
                     com.fs.starfarer.api.campaign.econ.Industry forge = market.getIndustry("foundations_forge");
                     if (forge == null || !forge.isFunctional()) {
-                        text.addPara("Foundations Forge not functional on " + (market!=null?market.getName():"this market") + ". Build and ensure functional.", Misc.getNegativeHighlightColor());
+                        text.addPara("Forge Works not functional on " + (market!=null?market.getName():"this market") + ". Build and ensure functional.", Misc.getNegativeHighlightColor());
                         return;
                     }
                 }

@@ -186,16 +186,41 @@ public class PowerGen extends BaseIndustry {
         Float configuredScale = LunaSettings.getFloat(MOD_ID, "foundations_energy_demand_scale");
         scale *= configuredScale != null ? configuredScale : 1f;
         int baseDemand = count * ENERGY_PER_INDUSTRY;
-        int scaledDemand = Math.max(count, (int) Math.round(baseDemand * scale));
+        int scaledDemand = Math.max(count, Math.round(baseDemand * scale));
         return scaledDemand;
+    }
+
+    /** Cached energy balance per market, invalidated on industry changes. */
+    private static final java.util.Map<String, Long> energyCacheTime = new java.util.HashMap<>();
+    private static final java.util.Map<String, Integer> energyCacheSupply = new java.util.HashMap<>();
+    private static final java.util.Map<String, Integer> energyCacheDemand = new java.util.HashMap<>();
+    private static final long ENERGY_CACHE_TTL_MS = 500;
+
+    private static void invalidateEnergyCache(MarketAPI market) {
+        if (market == null) return;
+        energyCacheTime.remove(market.getId());
+        energyCacheSupply.remove(market.getId());
+        energyCacheDemand.remove(market.getId());
     }
 
     /** Returns energy ratio (0.0 to 1.0) - fraction of demand met by supply. */
     public static float getEnergyRatio(MarketAPI market) {
         if (market == null) return 1f;
+        long now = System.currentTimeMillis();
+        String id = market.getId();
+        Long cachedTime = energyCacheTime.get(id);
+        if (cachedTime != null && now - cachedTime < ENERGY_CACHE_TTL_MS) {
+            int supply = energyCacheSupply.getOrDefault(id, 0);
+            int demand = energyCacheDemand.getOrDefault(id, 0);
+            if (demand <= 0) return 1f;
+            return Math.min(1f, (float) supply / (float) demand);
+        }
         int supply = getTotalEnergySupply(market);
         int demand = getTotalEnergyDemand(market);
-        if (demand <= 0) return 1f; // no Foundations industries, no demand
+        energyCacheTime.put(id, now);
+        energyCacheSupply.put(id, supply);
+        energyCacheDemand.put(id, demand);
+        if (demand <= 0) return 1f;
         return Math.min(1f, (float) supply / (float) demand);
     }
 
@@ -327,7 +352,7 @@ public class PowerGen extends BaseIndustry {
         tooltip.addPara("Total grid demand: %s units, scaled by colony size and settings.",
                 0f, hl, "" + getTotalEnergyDemand(market));
         float ratio = getEnergyRatio(market);
-        String ratioText = (int) Math.round(ratio * 100f) + "%";
+        String ratioText = Math.round(ratio * 100f) + "%";
         Color ratioColor = ratio >= 1f ? pos : (ratio > 0f ? hl : Misc.getNegativeHighlightColor());
         tooltip.addPara("Energy grid: %s of demand met.", 0f, ratioColor, ratioText);
         int boost = getBoostLevel(market);
