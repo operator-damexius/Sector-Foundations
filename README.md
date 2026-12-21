@@ -1,6 +1,6 @@
 # Sector Foundations
 
-**Version 1.4.7** for Starsector `0.98a`
+**Version 1.4.7** for Starsector `0.98.5a-RC9`
 **Jar:** `jars/Sector_Foundations.jar`
 
 Foundational high-tech infrastructure: **8 industries** (incl. **Forge Works** `industries/ForgeWorks.java`, **Foundations Bastion** `industries/FoundationsBastion.java`, **PowerGen** `industries/PowerGen.java`), 8 special items, 1 submarket, 1 condition, full LunaLib/Network synergy.

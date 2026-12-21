@@ -1,6 +1,6 @@
 # Sector Foundations - Modder Reference
 
-How to build add-ons that integrate with Sector Foundations (`sector_foundations`, v1.4.7, Starsector 0.98a).
+How to build add-ons that integrate with Sector Foundations (`sector_foundations`, v1.4.7, Starsector 0.98.5a-RC9).
 All API classes live in `data.scripts.api` inside `jars/Sector_Foundations.jar`.
 
 ## 1. Setup

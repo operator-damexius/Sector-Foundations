@@ -1,7 +1,7 @@
 # Sector Foundations - Full Update Changelog
 
 **Version:** `1.4.7`
-**Game:** `0.98a`
+**Game:** `0.98.5a-RC9`
 **Jar:** `154140` bytes (70 classes, 8 industries, Luna 4 tabs, NativeUI port)
 **Date:** 2026-12-21
 
@@ -12,6 +12,7 @@
 - **Code quality:** Subspace Node income defaults (`20000` / `35000`) and the Luna lookup now live once in `SubspaceTransactionNode`; `FoundationsEconomyAPI.getNodeIncome()` delegates to it and includes the energy-grid ratio like the industry does.
 - **Code quality:** removed dead `PowerGen.invalidateEnergyCache()`.
 - **Performance:** PowerGen boost settings and the tooltip energy toggle are read through `LunaCache` instead of hitting `LunaSettings` every tooltip frame; the toggle is now null-safe when LunaLib is disabled.
+- **Compat:** declared game version aligned to `0.98.5a-RC9` (the installed Starsector build) in `mod_info.json` and `.version`.
 - **Docs:** corrected Storm ship stats, Herald cascade range (`3000` su) and the Block Box flux bonus in the README; Energy Grid doc lists power modifiers and demand formula.
 - **Version:** `1.4.6` -> `1.4.7` (`mod_info.json`, `Sector_Foundations.version`, `FoundationsAPI`).
 - **Build:** recompiled 51 `.java` -> 70 `.class`, repacked the jar at 154,140 bytes.
