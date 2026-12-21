@@ -8,6 +8,7 @@
 ## 40. API income sync, docs cleanup, version checker (2026-12-21)
 - **Fix:** `FoundationsEconomyAPI.getNodeIncome()` used stale values (`15000` base, `size/3`). It now matches `SubspaceTransactionNode` (`foundations_subspace_income` default `20000`, `size/2`, capped by `foundations_subspace_max`).
 - **Fix:** `Sector_Foundations.version` had an empty `masterVersionFile`, so Version Checker had nothing to fetch. It now points at this repository's `.version` on `main`, with `directDownloadURL` set to the releases page.
+- **Fix:** added `data/config/version/version_files.csv` listing `Sector_Foundations.version` - Version Checker only reads `.version` files listed there, so the mod was reported as unsupported.
 - **Docs:** fixed mojibake in `README.md`, removed stale `file:line` references, corrected the Subspace Node description and the LunaLib settings summary; `docs/EnergyGrid.md` now lists the concrete power modifiers and the demand formula.
 - **Tooling:** removed dead `g:\` library entries from `.vscode/settings.json`.
 - **Version:** `1.4.5` -> `1.4.6` (`mod_info.json`, `Sector_Foundations.version`, `FoundationsAPI`).
