@@ -7,5 +7,6 @@
 	},
 	"starsectorVersion": "0.98a",
 	"masterVersionFile": "https://raw.githubusercontent.com/operator-damexius/Sector-Foundations/main/Sector_Foundations.version",
-	"directDownloadURL": "https://github.com/operator-damexius/Sector-Foundations/releases"
+	"directDownloadURL": "https://github.com/operator-damexius/Sector-Foundations/releases/download/v1.4.6/Sector_Foundations_1.4.6.zip",
+	"changelogURL": "https://raw.githubusercontent.com/operator-damexius/Sector-Foundations/main/CHANGELOG.md"
 }
