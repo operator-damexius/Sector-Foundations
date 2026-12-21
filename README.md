@@ -18,11 +18,11 @@ Foundational high-tech infrastructure: **8 industries** (incl. **Forge Works** `
 All industries participate in **Foundations Network** `campaign/FoundationsNetwork.java` (`2+ +2% access` per extra, `3+ +5% income` & `+1 stab`, `5-6 → +2 stab`).
 
 ## Ships
-- **Storm** `data/hulls/ship_data.csv` — `foundations_storm` frigate, High Tech, `drone_strike` system. Quantum storage (cargo `20000`, fuel `20000`), quantum speed (top speed `300`, accel `350`, max burn `16`), with the `foundations_quantum_power` Block Box hullmod built in. Tagged `rare_bp, hist1t, merc, ind`.
-- **Herald** `data/hulls/ship_data.csv` — `foundations_herald` battlecarrier with Hybrid Rangefinder Computer built in, and Resonance Cascade with Shrouded-inspired crimson and cloud effects. Cascade charges for 2 seconds and regenerates one charge per 20 seconds at base rate; the AI uses it aggressively against eligible enemies within 4000 su. GraphicsLib is required.
+- **Storm** `data/hulls/ship_data.csv` — `foundations_storm` frigate, High Tech, `drone_strike` system. Cargo `500`, fuel `500`, top speed `500`, acceleration `600`, max burn `20`, with the `foundations_quantum_power` Block Box hullmod built in. Tagged `rare_bp, hist1t, merc, ind`.
+- **Herald** `data/hulls/ship_data.csv` — `foundations_herald` battlecarrier with Hybrid Rangefinder Computer built in, and Resonance Cascade with Shrouded-inspired crimson and cloud effects. Cascade charges for 2 seconds and regenerates one charge per 20 seconds at base rate; the AI uses it aggressively against eligible enemies within 3000 su. GraphicsLib is required.
 
 ## Hullmods
-- **Block Box** `data/hullmods/hull_mods.csv` — `foundations_quantum_power`. Size-scaled weapon package: up to 2× rate of fire, +25% projectile speed, -25% recoil, +35% autofire accuracy, and +75/+100/+75 su/s maximum speed/acceleration/deceleration. Script: `data.scripts.hullmods.BlockBox`.
+- **Block Box** `data/hullmods/hull_mods.csv` — `foundations_quantum_power`. Size-scaled weapon package: up to 2× rate of fire, +25% projectile speed, -25% recoil, +35% autofire accuracy, +15% flux dissipation, and +75/+100/+75 su/s maximum speed/acceleration/deceleration. Script: `data.scripts.hullmods.BlockBox`.
 - **Hybrid Rangefinder Computer** — Herald-only. Includes the Block Box bonuses and +1000 base range for all weapons, +50% projectile and missile speed, missile acceleration, weapon turn rate, and autofire target leading. In Refit, open **Additional Options** near the ordnance points display and select **Hybrid Computer**. Choose one extra profile: Range (+500 base range, the default), Firepower (+50% weapon rate of fire), or Mobility (+50 top speed and +50% acceleration/deceleration). Profiles are saved with the ship variant. Missile flight time still limits actual reach.
 
 ## Crafting (Forge industry terminal)
