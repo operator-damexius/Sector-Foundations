@@ -1,9 +1,17 @@
 # Sector Foundations - Full Update Changelog
 
-**Version:** `1.4.5`
+**Version:** `1.4.6`
 **Game:** `0.98a`
-**Jar:** `150236` bytes (69 classes, 8 industries, Luna 4 tabs, NativeUI port)
-**Date:** 2026-12-17
+**Jar:** `154212` bytes (70 classes, 8 industries, Luna 4 tabs, NativeUI port)
+**Date:** 2026-12-21
+
+## 40. API income sync, docs cleanup, version checker (2026-12-21)
+- **Fix:** `FoundationsEconomyAPI.getNodeIncome()` used stale values (`15000` base, `size/3`). It now matches `SubspaceTransactionNode` (`foundations_subspace_income` default `20000`, `size/2`, capped by `foundations_subspace_max`).
+- **Fix:** `Sector_Foundations.version` had an empty `masterVersionFile`, so Version Checker had nothing to fetch. It now points at this repository's `.version` on `main`, with `directDownloadURL` set to the releases page.
+- **Docs:** fixed mojibake in `README.md`, removed stale `file:line` references, corrected the Subspace Node description and the LunaLib settings summary; `docs/EnergyGrid.md` now lists the concrete power modifiers and the demand formula.
+- **Tooling:** removed dead `g:\` library entries from `.vscode/settings.json`.
+- **Version:** `1.4.5` -> `1.4.6` (`mod_info.json`, `Sector_Foundations.version`, `FoundationsAPI`).
+- **Build:** recompiled 51 `.java` -> 70 `.class`, repacked the jar at 154,212 bytes.
 
 ## 39. Domain Foundry costs, live craft toggles, network intel (2026-12-17)
 - **Balance fix:** The Domain Foundry replicated artifacts for **free** (no material cost and no gate) after the NativeUI port - a pristine nanoforge or hypershunt tap could be taken on day one. Domain recipes now charge the same Luna-tunable commodities as the legacy industry dialog (`foundations_domain_*` keys), so `FoundationsNativeCraftPanel` and `ForgeWorksDomainDialog` agree.

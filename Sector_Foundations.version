@@ -3,9 +3,9 @@
 	"modVersion": {
 		"major": 1,
 		"minor": 4,
-		"patch": 5
+		"patch": 6
 	},
 	"starsectorVersion": "0.98a",
-	"masterVersionFile": "",
-	"directDownloadURL": ""
+	"masterVersionFile": "https://raw.githubusercontent.com/operator-damexius/Sector-Foundations/main/Sector_Foundations.version",
+	"directDownloadURL": "https://github.com/operator-damexius/Sector-Foundations/releases"
 }

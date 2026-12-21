@@ -1,6 +1,6 @@
 .vscode/
 build/
-docs/
+docs
 .gitignore/
 .opencode/
 .github/

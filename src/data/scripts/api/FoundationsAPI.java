@@ -12,10 +12,10 @@ package data.scripts.api;
 public class FoundationsAPI {
 
     public static final String MOD_ID = "sector_foundations";
-    public static final String VERSION = "1.4.5";
+    public static final String VERSION = "1.4.6";
     public static final int MAJOR = 1;
     public static final int MINOR = 4;
-    public static final int PATCH = 5;
+    public static final int PATCH = 6;
 
     /** Version string "1.4.5" — compare or parse for compatibility checks. */
     public static String getVersion() { return VERSION; }

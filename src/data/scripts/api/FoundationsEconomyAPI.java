@@ -94,7 +94,7 @@ public class FoundationsEconomyAPI {
         try {
             com.fs.starfarer.api.campaign.econ.Industry node = market.getIndustry("foundations_subspace_node");
             if (node == null || !node.isFunctional()) return 0f;
-            float base = 15000f;
+            float base = 20000f;
             try {
                 Float s = lunalib.lunaSettings.LunaSettings.getFloat(
                         data.scripts.SectorFoundationsPlugin.MOD_ID, "foundations_subspace_income");
@@ -102,7 +102,7 @@ public class FoundationsEconomyAPI {
             } catch (Exception e) {
                 FoundationsLog.warnOnce("economy.nodeIncomeSetting", "Failed to read subspace income setting; using default.", e);
             }
-            return base * (market.getSize() / 3f);
+            return base * (market.getSize() / 2f);
         } catch (Exception e) {
             FoundationsLog.warnOnce("economy.nodeIncome", "Failed to compute subspace node income.", e);
             return 0f;

@@ -11,9 +11,18 @@ Medium and Heavy Generator.
 | Heavy Generator | 10 |
 
 Colony size, improvements, an Alpha Core, station status, and compatible special
-items can add power. Demand scales with colony size and the LunaLib Energy
-Demand Scale setting. A shortage reduces the powered portion of production in
-proportion to supply divided by demand.
+items can add power:
+
+- +1 at colony size 5, another +1 at size 7
+- +1 if the industry is improved
+- +2 with an Alpha Core
+- +1 on station markets (Bastion / orbital station) at size 4+
+- +1 with a Plasma Dynamo, Orbital Fusion Lamp, or Fullerene Spool; +2 with an Overload Core
+
+Demand is 4 units per functional Foundations industry, scaled by colony size
+(size/5) and the LunaLib Energy Demand Scale setting, with a floor of 1 per
+industry. A shortage reduces the powered portion of production in proportion
+to supply divided by demand.
 
 ## Grid Control
 
